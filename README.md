@@ -1015,36 +1015,36 @@ The newest digest of every version, as of the last release:
 
 | Image | Version | Newest date tag | Digest | Released |
 | --- | --- | --- | --- | --- |
-| `python` | `3.12` | `3.12-20261128.2` | `sha256:401f9c75e18f7a5c43983a6c87504a3edce0fbaee311ebb1ae0ea34f8904f010` | 2026-11-28 |
-| `python` | `3.13` | `3.13-20261128.2` | `sha256:fc72892c3a89cc1d4aa4730385fb8cd0e39f9b7fe467f0d6a3d1d56e10aa69a3` | 2026-11-28 |
-| `python` | `3.14` | `3.14-20261128.2` | `sha256:3bab385c4dcd70e926c4c2767b67ef863c41151b70ee89faaa8d476a85f7dfae` | 2026-11-28 |
-| `python` | `3.15` | `3.15-20261128.2` | `sha256:bf71c387ec0d74e73d19a751bca0565f546ec91c6687658a9c50c36994187841` | 2026-11-28 |
-| `podman` | `5` | `5-20261128.2` | `sha256:c8e3b0732d12f67598fde327fa2d7353de83e796c40cff32cbc6e8b0dfd57e7f` | 2026-11-28 |
-| `azure-cli` | `2.93.0` | `2.93.0-py3.12-20261128.2` | `sha256:6efa74023438703479fcd493050b7d86b564ba4c66ae6834d2b93cb81893b9ec` | 2026-11-28 |
-| `azure-cli` | `2.93.0-podman` | `2.93.0-py3.12-podman-20261128.2` | `sha256:030a6b7d28ff703cfa3ecc4fb036203baefa5518c5b519854d328625a60ee698` | 2026-11-28 |
-| `azure-cli` | `2.93.0-functions` | `2.93.0-py3.12-functions-20261128.2` | `sha256:f695fa79737df653aeefe4f42eabf96f58c712ef1effb1578dd7e4ea5af8bd6a` | 2026-11-28 |
-| `azure-cli` | `2.72.0` | `2.72.0-py3.12-20261128.2` | `sha256:15a1540d973e416e0b6197ade8f5f2c686d24052d88cba240375080720259c0e` | 2026-11-28 |
-| `terraform` | `1.17.2` | `1.17.2-20261128.2` | `sha256:98a4bede0480708435346b00b26cfeb5220338a05bf821b59914d844f8cfded4` | 2026-11-28 |
-| `terraform` | `1.17.2-alpine` | `1.17.2-alpine-20261128.2` | `sha256:5bce95a73e0e16cedace2436c964b48d1a84d6883bb3ce30ba8877d5027acddd` | 2026-11-28 |
-| `terraform` | `1.17.2-podman` | `1.17.2-podman-20261128.2` | `sha256:2023e5fcaad2174ea764b8be09cccce5ba774d6128d39c1b470a95c553e8eae9` | 2026-11-28 |
-| `ansible` | `2.22.0` | `2.22.0-py3.14-20261128.2` | `sha256:de6263e5160d70ced1b07fb3c4fbd084bb2899e0bdf53012fb8fe718b785ad0b` | 2026-11-28 |
-| `ansible` | `2.22.0-podman` | `2.22.0-py3.14-podman-20261128.2` | `sha256:0864c11062f65abb3a75f5624df7a967919808e5d2bbf71e92be3b87879c4a61` | 2026-11-28 |
-| `ansible` | `2.16.20` | `2.16.20-py3.12-20261128.2` | `sha256:7059ac9d3a657ff9b3e5061743578573e7f88cfb2da9292d8d1a07abb21c3b12` | 2026-11-28 |
-| `ansible-azure` | `4.2.0` | `4.2.0-20261128.2` | `sha256:79b27363ca115aa8005ac70bda6ca47605c2471643c4320bd04431342e384627` | 2026-11-28 |
-| `azure-terraform` | `1.17.2` | `1.17.2-20261128.2` | `sha256:cd2056e3beff5e0baae65b75b1bf9420a99ee711746077f98694916cd9310beb` | 2026-11-28 |
-| `powershell` | `7.6.10` | `7.6.10-20261128.2` | `sha256:bc7ca2e3bd88d29f8728a40820e9fe23a50ba55e313a43e69e99b880c3afd152` | 2026-11-28 |
-| `toolbox` | `1` | `1-20261128.2` | `sha256:1ba320e59cd74281328ad6053bef5ddecea9a44c9cd18c1dd5161f4f63e59e94` | 2026-11-28 |
-| `toolbox` | `1-podman` | `1-podman-20261128.2` | `sha256:f2679f7aded9133f3096f6b0d24eae57dd855e0d4045c6bad9128ba3a5bdddce` | 2026-11-28 |
-| `cicd-helper` | `2.21.6` | `2.21.6-py3.12-20261128.2` | `sha256:dd28bae3ad54e00143893bb4a96d636712d9b7832c918a48f6176104b5bc2d20` | 2026-11-28 |
-| `azure-pipelines-agent` | `5.283.0` | `5.283.0-20261128.2` | `sha256:d8600ad9d97eb2ff8080900295a3a4cac18d98374e186881cd76feff3b5175b7` | 2026-11-28 |
-| `azure-pipelines-agent` | `5.283.0-toolbox` | `5.283.0-toolbox-20261128.2` | `sha256:3af2536302dc8999a1d35ab6455f4ef0fa67062cbef4cf16497684dc52c52871` | 2026-11-28 |
-| `azure-pipelines-agent` | `5.283.0-toolbox-podman` | `5.283.0-toolbox-podman-20261128.2` | `sha256:2cc062671d72d7f18b190f962c9f9e9e192fe7b28da9ae6f9f5759e63dc50c48` | 2026-11-28 |
-| `github-runner` | `2.338.2` | `2.338.2-20261128.2` | `sha256:b9305993eefaebf167b42fee798bcbf08874a916fbebfe4c7c04dd6ebc71a8ac` | 2026-11-28 |
-| `github-runner` | `2.338.2-toolbox` | `2.338.2-toolbox-20261128.2` | `sha256:fc94fae57f32fc67de9a7e9b0bf448532d4ec604ef2fbe4adf4c1e6c96ebee86` | 2026-11-28 |
-| `github-runner` | `2.338.2-toolbox-podman` | `2.338.2-toolbox-podman-20261128.2` | `sha256:a48b629c5d060de913c2ea5efb09ded42e9ff1abb94818620ba14b63b8ca308f` | 2026-11-28 |
-| `gitlab-runner` | `19.6.1` | `19.6.1-20261128.2` | `sha256:7fe660166271c5f5b41bd82a5c18e3bdc4935dd3086e324effdfbca051c659c6` | 2026-11-28 |
-| `gitlab-runner` | `19.6.1-toolbox` | `19.6.1-toolbox-20261128.2` | `sha256:18aeeb24c5d9ea194afb516199827e05907a7c64c59f98cc39ea308408c33ac1` | 2026-11-28 |
-| `gitlab-runner` | `19.6.1-toolbox-podman` | `19.6.1-toolbox-podman-20261128.2` | `sha256:a69bddecc91bd3a9b4fc67669acb6e9b6afc3541187999f286bd4239e96bffe1` | 2026-11-28 |
+| `python` | `3.12` | `3.12-20261129` | `sha256:62ce1a29e173e156be77ad5d5d63eb90ff149b6a325c63073d6a2faae1b16861` | 2026-11-29 |
+| `python` | `3.13` | `3.13-20261129` | `sha256:9a384995ec6d9fb3b269684a839defdc613e44ee090339b95a3942f6d9e38a4d` | 2026-11-29 |
+| `python` | `3.14` | `3.14-20261129` | `sha256:f3759b7f42dbea4dd4a013a8dcf313b1daa4f95a7ec684558ca4f7d6b940bbc3` | 2026-11-29 |
+| `python` | `3.15` | `3.15-20261129` | `sha256:d5de53baabb84c0c76bcdbfefa7b8ab465959fb3eac6041d3b6e107ba139e7cf` | 2026-11-29 |
+| `podman` | `5` | `5-20261129` | `sha256:435d846295ac51f20b98e8b594faadd3875d9cdc0bde761ffa2232f1b5b5a327` | 2026-11-29 |
+| `azure-cli` | `2.93.0` | `2.93.0-py3.12-20261129` | `sha256:f782624b9a54fa6ba8660845d5be420b909ea00fea498e0c15ccba8b93c5484d` | 2026-11-29 |
+| `azure-cli` | `2.93.0-podman` | `2.93.0-py3.12-podman-20261129` | `sha256:483f68ed5eb08870049ecbc9b6750c898413ba70b335dd22b19e448c8fa7e9e4` | 2026-11-29 |
+| `azure-cli` | `2.93.0-functions` | `2.93.0-py3.12-functions-20261129` | `sha256:e19cd7cb5a01e37a234116ac78cd5edbfcf6553ce977b87122208cf4e1883b50` | 2026-11-29 |
+| `azure-cli` | `2.72.0` | `2.72.0-py3.12-20261129` | `sha256:196e308980d9f9ba00e201a735a0ea9aefd728090c0828a26c62502d61741801` | 2026-11-29 |
+| `terraform` | `1.17.2` | `1.17.2-20261129` | `sha256:a3d9892ed4140209f5542d13aa1aaf9886679710729a936281e483be72bfc576` | 2026-11-29 |
+| `terraform` | `1.17.2-alpine` | `1.17.2-alpine-20261129` | `sha256:7e8b3df706c93a566fdd2532ed12fa0d3746c736929e982f49b86db8a57e132c` | 2026-11-29 |
+| `terraform` | `1.17.2-podman` | `1.17.2-podman-20261129` | `sha256:0dc1fd2a6586c2fcc4262dbdf39c40be92f9bbdb13d8556ef2f235b6abec91c0` | 2026-11-29 |
+| `ansible` | `2.22.0` | `2.22.0-py3.14-20261129` | `sha256:71dd67cb8e66f6f35c1a897add5b4c35c4718ccd536b53e519feb6fc599444d5` | 2026-11-29 |
+| `ansible` | `2.22.0-podman` | `2.22.0-py3.14-podman-20261129` | `sha256:b97e6117e001b8ff3403cd292a6405da5a962e0f812f50c97102189b4b43e2b8` | 2026-11-29 |
+| `ansible` | `2.16.20` | `2.16.20-py3.12-20261129` | `sha256:ad6e8e9717d0cf099111f97cc9a35809d33814350d83e8288700218e427a47bd` | 2026-11-29 |
+| `ansible-azure` | `4.2.0` | `4.2.0-20261129` | `sha256:e9ae583c4292f9435eaca0cbc8bf46c6b55c5dd848160aea662d13fec9d73e2b` | 2026-11-29 |
+| `azure-terraform` | `1.17.2` | `1.17.2-20261129` | `sha256:db3b45e627b5edcd4bd9783a1a2b72d4f3ffb0c25d8b33f4aa26a2dc9ff573c7` | 2026-11-29 |
+| `powershell` | `7.6.10` | `7.6.10-20261129` | `sha256:eb72e00249c2ae380aa69957be6183fbc4d42f993588c155db67d337785f822a` | 2026-11-29 |
+| `toolbox` | `1` | `1-20261129` | `sha256:c592cce6f3f7c32cde99f9377c7301ce5bf098538bcff97a6641850be2463d3f` | 2026-11-29 |
+| `toolbox` | `1-podman` | `1-podman-20261129` | `sha256:e1e82237989a22f81c6a9d6c0390bef33c73e50d6231805a6d3ec140818f50f8` | 2026-11-29 |
+| `cicd-helper` | `2.21.6` | `2.21.6-py3.12-20261129` | `sha256:5f64d5fe298c76fd19e55d3127bce96edab69a73d55dcfc58b7b1c5738a3a5f1` | 2026-11-29 |
+| `azure-pipelines-agent` | `5.283.0` | `5.283.0-20261129` | `sha256:ae4e173a323fff9ba97f7e588ec593e5017ae1b45edde8800fb6961bb11d4a94` | 2026-11-29 |
+| `azure-pipelines-agent` | `5.283.0-toolbox` | `5.283.0-toolbox-20261129` | `sha256:621a5faf60218367055561730bb688a29cb9e4dc7aa071dd2a4d67f7c2aa477c` | 2026-11-29 |
+| `azure-pipelines-agent` | `5.283.0-toolbox-podman` | `5.283.0-toolbox-podman-20261129` | `sha256:f89a9193ae5fcea9e6fe3484b52c4b5bd86f1c344aeb406bbb5cc049644bf793` | 2026-11-29 |
+| `github-runner` | `2.338.2` | `2.338.2-20261129` | `sha256:b66664acdfbba1a57d70dce957f2c0de84d72f70ad8990bc954e882a0f522eb1` | 2026-11-29 |
+| `github-runner` | `2.338.2-toolbox` | `2.338.2-toolbox-20261129` | `sha256:70c2dfc3fb28b1c11ef31021f92bbddda2f42e913c0812ed32d1565246cf898d` | 2026-11-29 |
+| `github-runner` | `2.338.2-toolbox-podman` | `2.338.2-toolbox-podman-20261129` | `sha256:6568daf62d7e8606f417340683a1b1d9d5a8f674de32a2d032b4837585c44368` | 2026-11-29 |
+| `gitlab-runner` | `19.6.1` | `19.6.1-20261129` | `sha256:bc060313866c0e1b5550e6838f9bc2f8480887670fc618ef80e6d03fc2ae0d9f` | 2026-11-29 |
+| `gitlab-runner` | `19.6.1-toolbox` | `19.6.1-toolbox-20261129` | `sha256:b414a0c0c81dac4b9335a03ebfb0964574ae9f9daf4ec098114ab6cdffffd65a` | 2026-11-29 |
+| `gitlab-runner` | `19.6.1-toolbox-podman` | `19.6.1-toolbox-podman-20261129` | `sha256:23542efd1a526982579db5170b304aa8516017dd1234977b41a8dd5ba3c844b6` | 2026-11-29 |
 
 ## Security and supply chain
 
