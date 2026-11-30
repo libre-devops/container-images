@@ -50,18 +50,18 @@ platforms:
 # change to this block alone. Keep each value a bare reference: `just pin`
 # rewrites it.
 bases:
-  alpine: dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:ab3130d401f94092d65c15d38566fbffdba1b4fe0f766968003535cdddf6d2e0
-  debian: dhi.io/debian-base:trixie-debian13-dev@sha256:de916b98b4cf1dfb1a82a9aaa466106257d17c7a9cd4fe83a007778d11917c3f
-  python-3.12: dhi.io/python:3.12-debian13-dev@sha256:564c60406353a2b98e13ff8080e378b512fea8d8e9251ab620a8b86d24196cae
-  python-3.13: dhi.io/python:3.13-debian13-dev@sha256:16e3e6ae75f861466739eddfa89d9447d8a177451caeb77a72c90c76572e9665
-  python-3.14: dhi.io/python:3.14-debian13-dev@sha256:4da8a545683aa049dcdf29c373e9eae24448efccee92eac78a8ced38487e2c32
-  python-3.15: dhi.io/python:3.15-debian13-dev@sha256:e70f3e027e621fab2f827c0a30aff837c4d620759535811c3048628ccd03e687
+  alpine: dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:277e0dea34591ee4bda601ccd82feaa835d83e8b88d1359bf5e9bdaf91ef94d8
+  debian: dhi.io/debian-base:trixie-debian13-dev@sha256:c0157ccf600227f3f7dd2e58136f4b924f32292773284d13496913ca43fd3258
+  python-3.12: dhi.io/python:3.12-debian13-dev@sha256:696f343916948987f54df49ca17540090e455018d0f66a7d7f0d3fbcfeccf6c7
+  python-3.13: dhi.io/python:3.13-debian13-dev@sha256:4faac7ac990d828d0903e3045b8b4a76acc8823d8484f6c086ae6e4cb061ed77
+  python-3.14: dhi.io/python:3.14-debian13-dev@sha256:7bf1aa8dfe7e482756010c0eb3c343b51fb0d88492c73019d08ee314ed316f0e
+  python-3.15: dhi.io/python:3.15-debian13-dev@sha256:f1e7def2527bba3205749c11b13b401c5ec2e0bd3ef91f71be380c0e64a95ae0
 
 # Other bases that every pull request builds and smoke tests the latest
 # version of each image on, so that changing distribution stays a one-line
 # edit. Nothing built on these is published.
 portability:
-  alpine: dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:ab3130d401f94092d65c15d38566fbffdba1b4fe0f766968003535cdddf6d2e0
+  alpine: dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:277e0dea34591ee4bda601ccd82feaa835d83e8b88d1359bf5e9bdaf91ef94d8
   rhel: registry.access.redhat.com/ubi10/ubi:10.1@sha256:15f0a6e2b448ac7aa24425c9ab541e6402dc32b782844a285ccaeffb1c938fe1
   rhel-minimal: registry.access.redhat.com/ubi10/ubi-minimal:10.2@sha256:f0c7b9ae9914fcf183e7c36fc46864903c2d2caf3af327421913ae54b3d29e94
   wolfi: cgr.dev/chainguard/wolfi-base:latest@sha256:f451ed0bb366a673c00f8c785c525714aee443096c7e2376b7b98aa0b74c88d7
