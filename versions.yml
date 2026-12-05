@@ -76,11 +76,11 @@ tools:
   # renovate: datasource=github-releases depName=koalaman/shellcheck extractVersion=^v(?<version>.+)$
   shellcheck: 0.11.0
   # renovate: datasource=github-releases depName=mvdan/sh extractVersion=^v(?<version>.+)$
-  shfmt: 3.14.1
+  shfmt: 3.15.0
   # renovate: datasource=github-releases depName=jqlang/jq extractVersion=^jq-(?<version>.+)$
   jq: 1.8.2
   # renovate: datasource=github-releases depName=astral-sh/uv
-  uv: 0.13.10
+  uv: 0.13.12
   # renovate: datasource=github-releases depName=tofuutils/tenv extractVersion=^v(?<version>.+)$
   tenv: 4.16.9
   # renovate: datasource=github-releases depName=terraform-linters/tflint extractVersion=^v(?<version>.+)$
@@ -133,7 +133,7 @@ tools:
   # renovate: datasource=github-releases depName=hadolint/hadolint extractVersion=^v(?<version>.+)$
   hadolint: 2.15.1
   # renovate: datasource=github-releases depName=sigstore/cosign extractVersion=^v(?<version>.+)$
-  cosign: 3.1.5
+  cosign: 3.1.6
   # renovate: datasource=github-releases depName=zizmorcore/zizmor extractVersion=^v(?<version>.+)$
   zizmor: 1.33.1
   # renovate: datasource=github-releases depName=rhysd/actionlint extractVersion=^v(?<version>.+)$
@@ -241,14 +241,14 @@ images:
     tools: [uv, ldo-cli]
     versions:
       # renovate: datasource=pypi depName=azure-cli
-      - { version: "2.93.0", python: "3.12", base: python-3.12, latest: true }
+      - { version: "2.94.0", python: "3.12", base: python-3.12, latest: true }
       # renovate: datasource=pypi depName=azure-cli
-      - { version: "2.93.0", python: "3.12", base: python-3.12, flavour: podman, base_stage: podman, latest: true }
+      - { version: "2.94.0", python: "3.12", base: python-3.12, flavour: podman, base_stage: podman, latest: true }
       # With Azure Functions Core Tools (func): about 600 MB more, so a flavour
       # of its own. .NET, which func runs on, needs ICU, OpenSSL, zlib,
       # libstdc++ and Kerberos.
       # renovate: datasource=pypi depName=azure-cli
-      - { version: "2.93.0", python: "3.12", base: python-3.12, flavour: functions, latest: true, tools: [azure-functions-core-tools], os_packages: [icu, openssl, zlib, libstdc++, krb5], contents: "Azure CLI {version} on Python {python}, ldo-cli {ldo_cli}, and Azure Functions Core Tools {azure_functions_core_tools} (func)" }
+      - { version: "2.94.0", python: "3.12", base: python-3.12, flavour: functions, latest: true, tools: [azure-functions-core-tools], os_packages: [icu, openssl, zlib, libstdc++, krb5], contents: "Azure CLI {version} on Python {python}, ldo-cli {ldo_cli}, and Azure Functions Core Tools {azure_functions_core_tools} (func)" }
       # Long-lived line for networks whose TLS inspection fails the stricter
       # certificate checks in Python 3.13 and later. Not bumped by Renovate.
       - { version: "2.72.0", python: "3.12", base: python-3.12 }
@@ -273,10 +273,10 @@ images:
     os_packages: [openssl, zlib]
     versions:
       # renovate: datasource=pypi depName=ansible-core
-      - { version: "2.22.0", python: "3.14", base: python-3.14, latest: true, moving: [minor] }
+      - { version: "2.22.1", python: "3.14", base: python-3.14, latest: true, moving: [minor] }
       # Podman underneath, for Molecule scenarios that test against containers.
       # renovate: datasource=pypi depName=ansible-core
-      - { version: "2.22.0", python: "3.14", base: python-3.14, flavour: podman, base_stage: podman, latest: true, moving: [minor], contents: "ansible-core {version} on Python {python}, with Molecule and containers.podman {containers_podman} for scenarios that test against containers, Podman {podman}, ansible-lint, OpenSSH {openssh} and uv {uv}" }
+      - { version: "2.22.1", python: "3.14", base: python-3.14, flavour: podman, base_stage: podman, latest: true, moving: [minor], contents: "ansible-core {version} on Python {python}, with Molecule and containers.podman {containers_podman} for scenarios that test against containers, Podman {podman}, ansible-lint, OpenSSH {openssh} and uv {uv}" }
       # Only for managing hosts whose sole Python is 3.6, such as RHEL 8 and its
       # platform-python, without upgrading their Python first: ansible-core 2.17
       # and later need Python 3.7 or newer on every managed host. Renovate keeps
@@ -292,7 +292,7 @@ images:
     tests: [ansible, ansible-azure]
     versions:
       # renovate: datasource=galaxy-collection depName=azure.azcollection
-      - { version: "4.2.0", base: python-3.14, latest: true, moving: [major] }
+      - { version: "4.3.0", base: python-3.14, latest: true, moving: [major] }
 
   azure-terraform:
     description: The terraform image with the azurerm, azapi and msgraph providers in a local mirror, for terraform init without the registry
@@ -346,7 +346,7 @@ images:
       # 3.12 (the Azure CLI's Python here), and the line the libre_devops roles
       # test against. Renovate keeps it on 2.21 patch releases.
       # renovate: datasource=pypi depName=ansible-core
-      - { version: "2.21.6", python: "3.12", base: python-3.12, latest: true, moving: [minor] }
+      - { version: "2.21.7", python: "3.12", base: python-3.12, latest: true, moving: [minor] }
 
   # Self-hosted CI agents. Each registers itself from environment variables
   # when the container starts (see the README), runs one job and exits unless
@@ -359,11 +359,11 @@ images:
     os_packages: [icu, openssl, zlib, libstdc++, krb5, tar, gzip]
     versions:
       # renovate: datasource=github-releases depName=microsoft/azure-pipelines-agent extractVersion=^v(?<version>.+)$
-      - { version: "5.283.0", base: debian, latest: true, moving: [major] }
+      - { version: "5.283.1", base: debian, latest: true, moving: [major] }
       # renovate: datasource=github-releases depName=microsoft/azure-pipelines-agent extractVersion=^v(?<version>.+)$
-      - { version: "5.283.0", base: python-3.12, flavour: toolbox, atop: toolbox, latest: true, moving: [major], contents: "Azure Pipelines agent {version} with everything in toolbox {toolbox}: Azure CLI {azure_cli}, Terraform {terraform}, PowerShell {powershell} with Az and Microsoft.Graph, Python {python}" }
+      - { version: "5.283.1", base: python-3.12, flavour: toolbox, atop: toolbox, latest: true, moving: [major], contents: "Azure Pipelines agent {version} with everything in toolbox {toolbox}: Azure CLI {azure_cli}, Terraform {terraform}, PowerShell {powershell} with Az and Microsoft.Graph, Python {python}" }
       # renovate: datasource=github-releases depName=microsoft/azure-pipelines-agent extractVersion=^v(?<version>.+)$
-      - { version: "5.283.0", base: python-3.12, flavour: toolbox-podman, atop: toolbox, base_stage: podman, latest: true, moving: [major], contents: "Azure Pipelines agent {version} with everything in toolbox {toolbox} and Podman {podman}, which jobs can use to build and run images (rootless; see the README for the outer container's flags)" }
+      - { version: "5.283.1", base: python-3.12, flavour: toolbox-podman, atop: toolbox, base_stage: podman, latest: true, moving: [major], contents: "Azure Pipelines agent {version} with everything in toolbox {toolbox} and Podman {podman}, which jobs can use to build and run images (rootless; see the README for the outer container's flags)" }
 
   github-runner:
     description: A self-hosted GitHub Actions runner that registers itself from environment variables

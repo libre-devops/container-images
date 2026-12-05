@@ -16,11 +16,9 @@
       }
     },
     "shfmt": {
-      "3.14.1": {
+      "3.15.0": {
         "module": "mvdan.cc/sh/v3",
-        "overrides": {
-          "golang.org/x/mod": "v0.40.0"
-        }
+        "overrides": {}
       }
     },
     "tenv": {
@@ -162,42 +160,43 @@
       "python": "3.12",
       "requirement": "ansible-core==2.16.20\nansible-lint\nmolecule\nmolecule-plugins\njmespath\nnetaddr\npywinrm\npip-system-certs"
     },
-    "ansible-2.22.0-py3.14": {
-      "file": "images/locks/ansible-2.22.0-py3.14.txt",
+    "ansible-2.22.1-py3.14": {
+      "file": "images/locks/ansible-2.22.1-py3.14.txt",
       "overrides": {},
       "python": "3.14",
-      "requirement": "ansible-core==2.22.0\nansible-lint\nmolecule\nmolecule-plugins\njmespath\nnetaddr\npywinrm\npip-system-certs"
+      "requirement": "ansible-core==2.22.1\nansible-lint\nmolecule\nmolecule-plugins\njmespath\nnetaddr\npywinrm\npip-system-certs"
     },
-    "ansible-azure-4.2.0-py3.14": {
-      "file": "images/locks/ansible-azure-4.2.0-py3.14.txt",
+    "ansible-azure-4.3.0-py3.14": {
+      "file": "images/locks/ansible-azure-4.3.0-py3.14.txt",
       "overrides": {},
       "python": "3.14",
-      "requirement": "ansible-core==2.22.0\nansible-lint\nmolecule\nmolecule-plugins\njmespath\nnetaddr\npywinrm\npip-system-certs\n# and the requirements.txt of azure.azcollection==4.2.0"
+      "requirement": "ansible-core==2.22.1\nansible-lint\nmolecule\nmolecule-plugins\njmespath\nnetaddr\npywinrm\npip-system-certs\n# and the requirements.txt of azure.azcollection==4.3.0"
     },
     "azure-cli-2.72.0-py3.12": {
       "file": "images/locks/azure-cli-2.72.0-py3.12.txt",
       "overrides": {
         "cryptography": ">=50.0.0,<51",
         "paramiko": ">=5.0.0,<6",
-        "pynacl": ">=1.6.2,<2"
+        "pynacl": ">=1.6.2,<2",
+        "semver": ">=3.1.3,<4"
       },
       "python": "3.12",
       "requirement": "azure-cli==2.72.0\npip-system-certs"
     },
-    "azure-cli-2.93.0-py3.12": {
-      "file": "images/locks/azure-cli-2.93.0-py3.12.txt",
+    "azure-cli-2.94.0-py3.12": {
+      "file": "images/locks/azure-cli-2.94.0-py3.12.txt",
       "overrides": {},
       "python": "3.12",
-      "requirement": "azure-cli==2.93.0\npip-system-certs"
+      "requirement": "azure-cli==2.94.0\npip-system-certs"
     },
-    "cicd-helper-2.21.6-py3.12": {
-      "file": "images/locks/cicd-helper-2.21.6-py3.12.txt",
+    "cicd-helper-2.21.7-py3.12": {
+      "file": "images/locks/cicd-helper-2.21.7-py3.12.txt",
       "overrides": {},
       "python": "3.12",
-      "requirement": "ansible-core==2.21.6\nansible-lint\nmolecule\nmolecule-plugins\njmespath\nnetaddr\npywinrm\npip-system-certs\npytest\nzstandard\n# and the requirements.txt of theforeman.foreman==6.0.0"
+      "requirement": "ansible-core==2.21.7\nansible-lint\nmolecule\nmolecule-plugins\njmespath\nnetaddr\npywinrm\npip-system-certs\npytest\nzstandard\n# and the requirements.txt of theforeman.foreman==6.0.0"
     },
-    "cicd-helper-python-2.21.6-py3.12": {
-      "file": "images/locks/cicd-helper-python-2.21.6-py3.12.txt",
+    "cicd-helper-python-2.21.7-py3.12": {
+      "file": "images/locks/cicd-helper-python-2.21.7-py3.12.txt",
       "overrides": {},
       "python": "3.12",
       "requirement": "requests\npip-system-certs"
@@ -305,10 +304,10 @@
       }
     },
     "azure-azcollection": {
-      "4.2.0": {
+      "4.3.0": {
         "any": {
-          "sha256": "c6e39cdece300c9d58b2329c4cdf3c3c8ee4f5e59c26600ae8f0b77b93ca9108",
-          "url": "https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/azure-azcollection-4.2.0.tar.gz"
+          "sha256": "36c71b3400fe2de8403e95e39faa48e093876b6a8b1aba66c4a062c387ec2c29",
+          "url": "https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/azure-azcollection-4.3.0.tar.gz"
         }
       }
     },
@@ -325,22 +324,22 @@
       }
     },
     "azure-pipelines-agent": {
-      "5.283.0": {
+      "5.283.1": {
         "amd64": {
-          "sha256": "2316fd12fb8743a72a6ff68e5bf5a1b28dec7e155806818196c18900c05c4e03",
-          "url": "https://download.agent.dev.azure.com/agent/5.283.0/vsts-agent-linux-x64-5.283.0.tar.gz"
+          "sha256": "146d6e202e17fcc8aa554f32d22c6ffffadf669ad608bf538c82c6943f44c5d9",
+          "url": "https://download.agent.dev.azure.com/agent/5.283.1/vsts-agent-linux-x64-5.283.1.tar.gz"
         },
         "amd64-musl": {
-          "sha256": "8d11ba975a8967904b1d47f3debbc37258b26e10437ba890d6315d2d9719dcb4",
-          "url": "https://download.agent.dev.azure.com/agent/5.283.0/vsts-agent-linux-musl-x64-5.283.0.tar.gz"
+          "sha256": "9672a5e58e8a8b5918a7fd19f08531137ef966392af9626d3502000623e91a10",
+          "url": "https://download.agent.dev.azure.com/agent/5.283.1/vsts-agent-linux-musl-x64-5.283.1.tar.gz"
         },
         "arm64": {
-          "sha256": "dcefb99c2f2e6dfa55f6ac4efecf26698dc56d16d9997dbc08571793872baf0d",
-          "url": "https://download.agent.dev.azure.com/agent/5.283.0/vsts-agent-linux-arm64-5.283.0.tar.gz"
+          "sha256": "7fdb2c4eaf9cdde15c095b343656c7409575e9feff44564e7110e179a88302f8",
+          "url": "https://download.agent.dev.azure.com/agent/5.283.1/vsts-agent-linux-arm64-5.283.1.tar.gz"
         },
         "arm64-musl": {
-          "sha256": "baa657fd118ee0300666b172de7a5e86799571bea32b616687616ddc8c3d6ff8",
-          "url": "https://download.agent.dev.azure.com/agent/5.283.0/vsts-agent-linux-musl-arm64-5.283.0.tar.gz"
+          "sha256": "c996c302d5604fcc2ed91a44444a23415b01d97ebe8c5964b1858a1d5858598a",
+          "url": "https://download.agent.dev.azure.com/agent/5.283.1/vsts-agent-linux-musl-arm64-5.283.1.tar.gz"
         }
       }
     },
@@ -361,14 +360,14 @@
       }
     },
     "cosign": {
-      "3.1.5": {
+      "3.1.6": {
         "amd64": {
-          "sha256": "912502def4baf810eaf36b210a4f51e1da214f9f6d664e2a9a2154cfc67ee0d6",
-          "url": "https://github.com/sigstore/cosign/releases/download/v3.1.5/cosign-linux-amd64"
+          "sha256": "318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6",
+          "url": "https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign-linux-amd64"
         },
         "arm64": {
-          "sha256": "516893301e9ec0f2594edfcf8f943ec3b3ba96f3aad2b507eff2b71e644e5fca",
-          "url": "https://github.com/sigstore/cosign/releases/download/v3.1.5/cosign-linux-arm64"
+          "sha256": "bbb2ebc765f483cf9fac42da8763dddc2b55b350ee12ea0c44a520a6d6d52334",
+          "url": "https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign-linux-arm64"
         }
       }
     },
@@ -489,14 +488,14 @@
       }
     },
     "shfmt": {
-      "3.14.1": {
+      "3.15.0": {
         "amd64": {
-          "sha256": "76e77641faa025814b77f153b29796b8e6fa2fca03e0c76a691608b86c7ea7bf",
-          "url": "https://github.com/mvdan/sh/releases/download/v3.14.1/shfmt_v3.14.1_linux_amd64"
+          "sha256": "f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41",
+          "url": "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_amd64"
         },
         "arm64": {
-          "sha256": "5f2db09dae91fca848f7adbdd014632e921a383863a2ad7e0450ad3aba0c6489",
-          "url": "https://github.com/mvdan/sh/releases/download/v3.14.1/shfmt_v3.14.1_linux_arm64"
+          "sha256": "80d76b688845a088c186a33842ab92678de473535e8c4a52a8777d0c69bd435a",
+          "url": "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_arm64"
         }
       }
     },
@@ -521,22 +520,22 @@
       }
     },
     "uv": {
-      "0.13.10": {
+      "0.13.12": {
         "amd64": {
-          "sha256": "bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c",
-          "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz"
+          "sha256": "0bc2e0afabc7791518b20545e54bc5dec8c401b4063ce4b5060133a73210f8ee",
+          "url": "https://github.com/astral-sh/uv/releases/download/0.13.12/uv-x86_64-unknown-linux-gnu.tar.gz"
         },
         "amd64-musl": {
-          "sha256": "5597970380083a340b7983af05a84824b4db1c62b7059c796935b7fd6dc95fd2",
-          "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-musl.tar.gz"
+          "sha256": "0161ae6528adaf5e9d4520bdbe8d55f88de35a3ee6e1ec2db6da9b0358e859f1",
+          "url": "https://github.com/astral-sh/uv/releases/download/0.13.12/uv-x86_64-unknown-linux-musl.tar.gz"
         },
         "arm64": {
-          "sha256": "14590f644805a6234ffe071154340669e38137f38e60aa9629690119704107d2",
-          "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-unknown-linux-gnu.tar.gz"
+          "sha256": "33566e9a9736a658745e843cae59e9d749c46b370ec1a96394a1bbae4cfc64bc",
+          "url": "https://github.com/astral-sh/uv/releases/download/0.13.12/uv-aarch64-unknown-linux-gnu.tar.gz"
         },
         "arm64-musl": {
-          "sha256": "68174084fe40b6300361c5b2038066120dc62c92920c22a0f31f6fc74b066b57",
-          "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-unknown-linux-musl.tar.gz"
+          "sha256": "a7045ebd5c321a7682c7e4c0eb7e091ac5ce3596967323c5e408962197f34bfd",
+          "url": "https://github.com/astral-sh/uv/releases/download/0.13.12/uv-aarch64-unknown-linux-musl.tar.gz"
         }
       }
     },
