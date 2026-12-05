@@ -50,7 +50,7 @@ platforms:
 # change to this block alone. Keep each value a bare reference: `just pin`
 # rewrites it.
 bases:
-  alpine: dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:277e0dea34591ee4bda601ccd82feaa835d83e8b88d1359bf5e9bdaf91ef94d8
+  alpine: dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:bddc9927bca43868e2e22f8e459f98d8bd3bd5ba8320d2975681f17985efaa9a
   debian: dhi.io/debian-base:trixie-debian13-dev@sha256:c0157ccf600227f3f7dd2e58136f4b924f32292773284d13496913ca43fd3258
   python-3.12: dhi.io/python:3.12-debian13-dev@sha256:696f343916948987f54df49ca17540090e455018d0f66a7d7f0d3fbcfeccf6c7
   python-3.13: dhi.io/python:3.13-debian13-dev@sha256:4faac7ac990d828d0903e3045b8b4a76acc8823d8484f6c086ae6e4cb061ed77
@@ -61,10 +61,10 @@ bases:
 # version of each image on, so that changing distribution stays a one-line
 # edit. Nothing built on these is published.
 portability:
-  alpine: dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:277e0dea34591ee4bda601ccd82feaa835d83e8b88d1359bf5e9bdaf91ef94d8
+  alpine: dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:bddc9927bca43868e2e22f8e459f98d8bd3bd5ba8320d2975681f17985efaa9a
   rhel: registry.access.redhat.com/ubi10/ubi:10.1@sha256:15f0a6e2b448ac7aa24425c9ab541e6402dc32b782844a285ccaeffb1c938fe1
   rhel-minimal: registry.access.redhat.com/ubi10/ubi-minimal:10.2@sha256:f0c7b9ae9914fcf183e7c36fc46864903c2d2caf3af327421913ae54b3d29e94
-  wolfi: cgr.dev/chainguard/wolfi-base:latest@sha256:f451ed0bb366a673c00f8c785c525714aee443096c7e2376b7b98aa0b74c88d7
+  wolfi: cgr.dev/chainguard/wolfi-base:latest@sha256:cc7d4006ee760d035bbfb8475cabbed324d2ee400bfce8972742a318608d31fd
 
 # Tools, by exact version. The Go tools (shfmt, tenv, TFLint, terraform-docs,
 # Conftest) are built from source with this Go, never downloaded as binaries,
@@ -162,14 +162,15 @@ ansible_roles:
     azure_arc: 1.0.0
     entra_device_groups: 1.0.0
     mde_linux: 1.2.0
-    mde_linux_checks: 1.1.1
+    mde_linux_checks: 1.2.1
+    openvox: 1.0.0
     puppet_agent: 1.0.0
     python: 1.1.0
-    rpm_repo_download: 1.0.0
-    satellite_content_upload: 1.0.0
+    rpm_repo_download: 1.1.0
+    satellite_content_upload: 1.1.0
     ssh_bootstrap: 1.0.0
     standalone_package_installer: 1.1.0
-    test_results_report: 1.0.1
+    test_results_report: 1.2.1
 
 # In every image, on top of bash, git, curl and ca-certificates.
 common: [shellcheck, shfmt, jq]

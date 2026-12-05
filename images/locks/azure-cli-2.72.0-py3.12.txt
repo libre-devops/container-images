@@ -1367,10 +1367,12 @@ scp==0.13.6 \
     --hash=sha256:0a72f9d782e968b09b114d5607f96b1f16fe9942857afb355399edd55372fcf1 \
     --hash=sha256:5e23f22b00bdbeed83a982c6b2dfae98c125b80019c15fbb16dd64dfd864a452
     # via azure-cli
-semver==2.13.0 \
-    --hash=sha256:ced8b23dceb22134307c1b8abfa523da14198793d9787ac838e70e29e77458d4 \
-    --hash=sha256:fa0fe2722ee1c3f57eac478820c3a5ae2f624af8264cbdf9000c980ff7f75e3f
-    # via azure-cli
+semver==3.2.0 \
+    --hash=sha256:7a90434311f2d9914b1902490439d2c37b9477cd27958ff5f67021afa3e5db0b \
+    --hash=sha256:adf2c822d2d8908a1dce0121da7da6511851fbd33080e61da8d2ba1e0677e8f3
+    # via
+    #   --override images/locks/azure-cli-2.72.0-py3.12.overrides.txt
+    #   azure-cli
 setuptools==84.2.1 \
     --hash=sha256:3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc \
     --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2
