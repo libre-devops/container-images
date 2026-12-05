@@ -153,9 +153,9 @@
       "released": "2026-11-30"
     },
     "1.17.2-alpine": {
-      "date_tag": "1.17.2-alpine-20261130.3",
-      "digest": "sha256:8dda1ee2d45dfd6822dedfb15b0b8a9303e4e4837c7e6f3cbb912a7137211052",
-      "released": "2026-11-30"
+      "date_tag": "1.17.2-alpine-20261205",
+      "digest": "sha256:bbcafe47d8b0d4f11796195964b3cc0c5c1b9d3cd137c6fe8e50e031b7939ab3",
+      "released": "2026-12-05"
     },
     "1.17.2-podman": {
       "date_tag": "1.17.2-podman-20261130.3",
