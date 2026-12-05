@@ -1025,7 +1025,7 @@ The newest digest of every version, as of the last release:
 | `azure-cli` | `2.93.0-functions` | `2.93.0-py3.12-functions-20261130.3` | `sha256:d5bdc209fdc97adf1c1f056c957fd4eb4cb148a4631e1742cdc8b80ae9f273b2` | 2026-11-30 |
 | `azure-cli` | `2.72.0` | `2.72.0-py3.12-20261130.2` | `sha256:c1c9c180d78ea978661de6a62c5466cc98379ea9b39e89043bf9134048fe034d` | 2026-11-30 |
 | `terraform` | `1.17.2` | `1.17.2-20261130.3` | `sha256:d0bdbb52dc9e77ef2bebf65dfda4c70add703987dab1ee6e0fdc8c0e02ddcfce` | 2026-11-30 |
-| `terraform` | `1.17.2-alpine` | `1.17.2-alpine-20261130.3` | `sha256:8dda1ee2d45dfd6822dedfb15b0b8a9303e4e4837c7e6f3cbb912a7137211052` | 2026-11-30 |
+| `terraform` | `1.17.2-alpine` | `1.17.2-alpine-20261205` | `sha256:bbcafe47d8b0d4f11796195964b3cc0c5c1b9d3cd137c6fe8e50e031b7939ab3` | 2026-12-05 |
 | `terraform` | `1.17.2-podman` | `1.17.2-podman-20261130.3` | `sha256:454a3760b1a71d4d660da6b721c2e406f5e498503c36f3208dc92b6eae9bfe91` | 2026-11-30 |
 | `ansible` | `2.22.0` | `2.22.0-py3.14-20261130.3` | `sha256:53378fe32fcb9c2f85da2c4d6bb1408c97becee52eed5db23c0d709cb384efcb` | 2026-11-30 |
 | `ansible` | `2.22.0-podman` | `2.22.0-py3.14-podman-20261130.3` | `sha256:167edf619df13ee04ab6c9c7ac74b5d1efd3384f3ef6e298c9c25cd721a004a1` | 2026-11-30 |
