@@ -3,8 +3,8 @@
   "@id": "https://github.com/libre-devops/container-images/vex/libre-devops.openvex.json",
   "author": "Libre DevOps",
   "role": "Image maintainer",
-  "timestamp": "2026-11-16T00:00:00Z",
-  "version": 2,
+  "timestamp": "2026-12-07T00:00:00Z",
+  "version": 3,
   "statements": [
     {
       "vulnerability": { "name": "CVE-2025-47273" },
@@ -21,6 +21,1270 @@
       "justification": "vulnerable_code_not_in_execute_path",
       "impact_statement": "Only cicd-helper carries libxml2, which Debian's rpm package pulls in through libarchive (rpm -> libarchive13t64 -> libxml2); the image has rpm because theforeman.foreman reads the headers of the RPMs it uploads with it, and Debian ships no rpm command without libarchive. The flaw is in xmlParseInternalSubset, the parser of an XML document's DTD. libarchive calls libxml2 only to read XAR archives; rpm reads packages with its own code and writes archives (rpm2archive) without parsing XML, nothing installs a libarchive front end such as bsdtar, and nothing else in the image links libxml2, so the function is never reached. Debian rates the issue minor and will not fix it in Debian 13 (no-dsa). The statement names this exact build of libxml2: a new build, or libxml2 in another image, is examined afresh.",
       "timestamp": "2026-11-16T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2013-7445" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2019-19449" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2019-19814" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2021-3847" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2021-3864" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2024-21803" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2024-58015" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-0004" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-23102" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-31568" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-46279" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-72042" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-89675" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-90315" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-98118" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-98364" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-99679" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-99709" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-99748" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-99809" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-99812" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-99821" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-99906" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-138849" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139082" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139093" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139114" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139115" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139120" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139126" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139149" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139155" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139159" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139168" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139195" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139218" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139219" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139229" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139281" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139288" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139307" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139310" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139316" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139320" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139326" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139343" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139348" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139359" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139361" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139375" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139385" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139388" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139400" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139401" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139415" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139479" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139493" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139573" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139574" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139581" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139590" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139597" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139629" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139643" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139683" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139706" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139735" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139738" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139739" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139769" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139770" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139775" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139792" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139795" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-139801" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-142903" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-142907" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-142910" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-142913" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-142930" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-142964" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-142967" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-142986" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143009" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143010" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143020" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143042" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143044" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143050" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143060" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143063" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143069" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143070" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143082" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143099" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143113" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143135" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143136" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143137" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143138" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143140" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143147" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143148" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143149" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143150" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143152" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143153" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143156" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143159" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143160" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143161" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143164" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143165" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143175" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143188" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143191" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143201" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143202" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143203" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143205" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143210" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143211" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143217" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143219" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143230" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143234" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143240" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143253" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143254" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143256" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143262" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143265" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143270" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143272" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143273" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143276" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143284" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143285" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143286" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143287" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143292" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143330" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143332" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143335" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143336" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143345" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143347" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143348" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143349" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143351" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143356" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143357" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143361" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143382" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143385" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143400" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143434" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-143448" },
+      "products": [{ "@id": "pkg:deb/debian/linux-libc-dev" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "linux-libc-dev holds the Linux kernel's user-space API headers (/usr/include/linux and /usr/include/asm), which a compiler reads to build programs against the kernel's interface; the images carry it because the Docker Hardened Images -dev bases install libc6-dev, which depends on it. It contains no kernel code. The flaws Debian lists against it are in the kernel itself (its drivers, file systems and network stack), and a container never ships a kernel: it runs on its host's, so keep the host patched. Every build of the package is headers alone, so the statement names linux-libc-dev at any version; each vulnerability has a statement of its own, so a new one is still examined before it is set aside.",
+      "timestamp": "2026-12-07T00:00:00Z"
     }
   ]
 }
