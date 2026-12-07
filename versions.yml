@@ -102,7 +102,7 @@ tools:
   # renovate: datasource=custom.openssh-portable depName=openssh
   openssh: 10.6p2
   # renovate: datasource=github-releases depName=libre-devops/ldo-cli extractVersion=^v(?<version>.+)$
-  ldo-cli: 0.8.1
+  ldo-cli: 0.10.0
   # In azure-cli's functions flavour.
   # renovate: datasource=github-releases depName=Azure/azure-functions-core-tools
   azure-functions-core-tools: 4.17.0
@@ -126,7 +126,7 @@ tools:
   # renovate: datasource=nuget depName=PSScriptAnalyzer registryUrl=https://www.powershellgallery.com/api/v2/
   psscriptanalyzer: 1.25.0
   # renovate: datasource=nuget depName=LibreDevOpsHelpers registryUrl=https://www.powershellgallery.com/api/v2/
-  libredevopshelpers: 3.0.1
+  libredevopshelpers: 3.2.0
   # CI only; never installed in an image.
   # renovate: datasource=github-releases depName=aquasecurity/trivy extractVersion=^v(?<version>.+)$
   trivy: 0.76.2
