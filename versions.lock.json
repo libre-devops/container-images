@@ -11,7 +11,7 @@
           "go.opentelemetry.io/otel/sdk": "v1.47.0",
           "go.opentelemetry.io/otel/trace": "v1.47.0",
           "golang.org/x/crypto": "v0.59.0",
-          "golang.org/x/net": "v0.62.0"
+          "golang.org/x/net": "v0.64.0"
         }
       }
     },
@@ -29,14 +29,16 @@
         "overrides": {
           "golang.org/x/crypto": "v0.59.0",
           "golang.org/x/mod": "v0.40.0",
-          "golang.org/x/net": "v0.62.0"
+          "golang.org/x/net": "v0.64.0"
         }
       }
     },
     "terraform-docs": {
       "0.25.1": {
         "module": "github.com/terraform-docs/terraform-docs",
-        "overrides": {}
+        "overrides": {
+          "golang.org/x/net": "v0.64.0"
+        }
       }
     },
     "tflint": {
@@ -46,14 +48,17 @@
           "go.opentelemetry.io/otel": "v1.47.0",
           "go.opentelemetry.io/otel/sdk": "v1.47.0",
           "go.opentelemetry.io/otel/trace": "v1.47.0",
-          "golang.org/x/crypto": "v0.59.0"
+          "golang.org/x/crypto": "v0.59.0",
+          "golang.org/x/net": "v0.64.0"
         }
       }
     },
     "yq": {
       "4.54.3": {
         "module": "github.com/mikefarah/yq/v4",
-        "overrides": {}
+        "overrides": {
+          "golang.org/x/net": "v0.64.0"
+        }
       }
     }
   },
@@ -91,16 +96,6 @@
       }
     },
     "hashicorp/azurerm": {
-      "5.13.0": {
-        "amd64": {
-          "sha256": "4063473301ef49cb91d206ab9aec2d78462b54f6dc27fe5cf33230db40562085",
-          "url": "https://releases.hashicorp.com/terraform-provider-azurerm/5.13.0/terraform-provider-azurerm_5.13.0_linux_amd64.zip"
-        },
-        "arm64": {
-          "sha256": "d0b6cb5ced81062fc2cb9cc4a2d3269fa1c215cbe8a071ec87acc91ea5e28cc1",
-          "url": "https://releases.hashicorp.com/terraform-provider-azurerm/5.13.0/terraform-provider-azurerm_5.13.0_linux_arm64.zip"
-        }
-      },
       "5.14.0": {
         "amd64": {
           "sha256": "a80e54eb725eaa775b5517db63e1c55568bef1c95665fef15e32e76b5af4a674",
@@ -119,6 +114,16 @@
         "arm64": {
           "sha256": "d1e75a916d4dca406843ec240b22849da0e8819ce6e0e4a3cf2ce15ca80cc06a",
           "url": "https://releases.hashicorp.com/terraform-provider-azurerm/5.15.0/terraform-provider-azurerm_5.15.0_linux_arm64.zip"
+        }
+      },
+      "5.16.0": {
+        "amd64": {
+          "sha256": "2229ff9b141d69500bae5a90c04ba16b3a6571601c27656916f0b0781db28e2a",
+          "url": "https://releases.hashicorp.com/terraform-provider-azurerm/5.16.0/terraform-provider-azurerm_5.16.0_linux_amd64.zip"
+        },
+        "arm64": {
+          "sha256": "be29745b6f7a36aebf4c9012d591e4431e5dffe67a194d6193f0f505a5407839",
+          "url": "https://releases.hashicorp.com/terraform-provider-azurerm/5.16.0/terraform-provider-azurerm_5.16.0_linux_arm64.zip"
         }
       }
     },
@@ -244,9 +249,15 @@
       }
     },
     "libre_devops.mde_linux_checks": {
-      "1.1.1": {
-        "sha256": "20d4da9b87190a7302d7bd681b44659d195f995ff1c6e0a7764b286cb1a761c2",
-        "url": "https://github.com/libre-devops/ansible-role-mde-linux-checks/archive/refs/tags/1.1.1.tar.gz"
+      "1.2.1": {
+        "sha256": "2ea66dc346d38ba951470b1f47a1c2545f12afef6eb99bfc0b2af2f5deff9db9",
+        "url": "https://github.com/libre-devops/ansible-role-mde-linux-checks/archive/refs/tags/1.2.1.tar.gz"
+      }
+    },
+    "libre_devops.openvox": {
+      "1.0.0": {
+        "sha256": "840c53fe4edefaf92c9679cdc08268a4d850f10b1635d580a9cd8f754c73ac69",
+        "url": "https://github.com/libre-devops/ansible-role-openvox/archive/refs/tags/1.0.0.tar.gz"
       }
     },
     "libre_devops.puppet_agent": {
@@ -262,15 +273,15 @@
       }
     },
     "libre_devops.rpm_repo_download": {
-      "1.0.0": {
-        "sha256": "1f8c5eda028ce372f8f106be599bf33213e53ba10532ab453f1f1b51dbebc487",
-        "url": "https://github.com/libre-devops/ansible-role-rpm-repo-download/archive/refs/tags/1.0.0.tar.gz"
+      "1.1.0": {
+        "sha256": "240d42233668499063a55bb7c1c7283a8ad541a20c12fd5546cb579a440e7dad",
+        "url": "https://github.com/libre-devops/ansible-role-rpm-repo-download/archive/refs/tags/1.1.0.tar.gz"
       }
     },
     "libre_devops.satellite_content_upload": {
-      "1.0.0": {
-        "sha256": "a82aa101fa1956b8d2a6f4227ce2b219e5fdbc957092608a0c2d32a1f7f2dd21",
-        "url": "https://github.com/libre-devops/ansible-role-satellite-content-upload/archive/refs/tags/1.0.0.tar.gz"
+      "1.1.0": {
+        "sha256": "bb9543ca27527ad15559912ebfe29bd27287a82cf64839cbf483e352cfecf985",
+        "url": "https://github.com/libre-devops/ansible-role-satellite-content-upload/archive/refs/tags/1.1.0.tar.gz"
       }
     },
     "libre_devops.ssh_bootstrap": {
@@ -286,9 +297,9 @@
       }
     },
     "libre_devops.test_results_report": {
-      "1.0.1": {
-        "sha256": "60fd6d6e25cdc31e816a4fe9099def5851c5c1c7475c288731d2295e1f889481",
-        "url": "https://github.com/libre-devops/ansible-role-test-results-report/archive/refs/tags/1.0.1.tar.gz"
+      "1.2.1": {
+        "sha256": "1dd6583e3c514e4a510fc1b9171b5ba583f006631b972be752ddabd3e3c4b449",
+        "url": "https://github.com/libre-devops/ansible-role-test-results-report/archive/refs/tags/1.2.1.tar.gz"
       }
     }
   },

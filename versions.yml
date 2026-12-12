@@ -50,21 +50,21 @@ platforms:
 # change to this block alone. Keep each value a bare reference: `just pin`
 # rewrites it.
 bases:
-  alpine: dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:277e0dea34591ee4bda601ccd82feaa835d83e8b88d1359bf5e9bdaf91ef94d8
-  debian: dhi.io/debian-base:trixie-debian13-dev@sha256:c0157ccf600227f3f7dd2e58136f4b924f32292773284d13496913ca43fd3258
-  python-3.12: dhi.io/python:3.12-debian13-dev@sha256:696f343916948987f54df49ca17540090e455018d0f66a7d7f0d3fbcfeccf6c7
-  python-3.13: dhi.io/python:3.13-debian13-dev@sha256:4faac7ac990d828d0903e3045b8b4a76acc8823d8484f6c086ae6e4cb061ed77
-  python-3.14: dhi.io/python:3.14-debian13-dev@sha256:7bf1aa8dfe7e482756010c0eb3c343b51fb0d88492c73019d08ee314ed316f0e
-  python-3.15: dhi.io/python:3.15-debian13-dev@sha256:f1e7def2527bba3205749c11b13b401c5ec2e0bd3ef91f71be380c0e64a95ae0
+  alpine: dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:cdc51d58919256bfa91c3aad5ec6e310792d30343fdc1cbf4ab608f042c419cb
+  debian: dhi.io/debian-base:trixie-debian13-dev@sha256:5fbec5f3752775a7026a08cabab0b484b5286d808adc207538a97422c92fcd5f
+  python-3.12: dhi.io/python:3.12-debian13-dev@sha256:915573faa468fd2bcaf2d4802ec59cd2dfe7ce1551a3e8d2b8579565b7c8ccc3
+  python-3.13: dhi.io/python:3.13-debian13-dev@sha256:1fd63a3990937cb2a900ac1a3d9f90a5db8aa8b880ef6feda04630c8a06399da
+  python-3.14: dhi.io/python:3.14-debian13-dev@sha256:c90b5ac6ba33402457b1e0dbeff04a48420a2a2ad8f60bec60f07c70237741b9
+  python-3.15: dhi.io/python:3.15-debian13-dev@sha256:5dac1c7168d9ccc060e764ebed33d5337135701c7d6bad5e58674ee149aa6041
 
 # Other bases that every pull request builds and smoke tests the latest
 # version of each image on, so that changing distribution stays a one-line
 # edit. Nothing built on these is published.
 portability:
-  alpine: dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:277e0dea34591ee4bda601ccd82feaa835d83e8b88d1359bf5e9bdaf91ef94d8
+  alpine: dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:cdc51d58919256bfa91c3aad5ec6e310792d30343fdc1cbf4ab608f042c419cb
   rhel: registry.access.redhat.com/ubi10/ubi:10.1@sha256:15f0a6e2b448ac7aa24425c9ab541e6402dc32b782844a285ccaeffb1c938fe1
   rhel-minimal: registry.access.redhat.com/ubi10/ubi-minimal:10.2@sha256:f0c7b9ae9914fcf183e7c36fc46864903c2d2caf3af327421913ae54b3d29e94
-  wolfi: cgr.dev/chainguard/wolfi-base:latest@sha256:f451ed0bb366a673c00f8c785c525714aee443096c7e2376b7b98aa0b74c88d7
+  wolfi: cgr.dev/chainguard/wolfi-base:latest@sha256:bfabb3bc945076de490603cd5bd0592c5cc1ae32b5f98450816754a08bd0ab3b
 
 # Tools, by exact version. The Go tools (shfmt, tenv, TFLint, terraform-docs,
 # Conftest) are built from source with this Go, never downloaded as binaries,
@@ -146,7 +146,7 @@ tools:
 # these lists; `just lock` pins every zip once its release's signed checksums
 # verify against the key scripts/images.py holds for its namespace.
 terraform_providers:
-  hashicorp/azurerm: ["5.15.0", "5.14.0", "5.13.0"]
+  hashicorp/azurerm: ["5.16.0", "5.15.0", "5.14.0"]
   azure/azapi: ["2.14.0", "2.13.0", "2.12.0"]
   microsoft/msgraph: ["0.6.0", "0.5.0", "0.4.0"]
 
@@ -162,14 +162,15 @@ ansible_roles:
     azure_arc: 1.0.0
     entra_device_groups: 1.0.0
     mde_linux: 1.2.0
-    mde_linux_checks: 1.1.1
+    mde_linux_checks: 1.2.1
+    openvox: 1.0.0
     puppet_agent: 1.0.0
     python: 1.1.0
-    rpm_repo_download: 1.0.0
-    satellite_content_upload: 1.0.0
+    rpm_repo_download: 1.1.0
+    satellite_content_upload: 1.1.0
     ssh_bootstrap: 1.0.0
     standalone_package_installer: 1.1.0
-    test_results_report: 1.0.1
+    test_results_report: 1.2.1
 
 # In every image, on top of bash, git, curl and ca-certificates.
 common: [shellcheck, shfmt, jq]
