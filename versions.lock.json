@@ -11,7 +11,7 @@
           "go.opentelemetry.io/otel/sdk": "v1.47.0",
           "go.opentelemetry.io/otel/trace": "v1.47.0",
           "golang.org/x/crypto": "v0.59.0",
-          "golang.org/x/net": "v0.62.0"
+          "golang.org/x/net": "v0.64.0"
         }
       }
     },
@@ -29,14 +29,16 @@
         "overrides": {
           "golang.org/x/crypto": "v0.59.0",
           "golang.org/x/mod": "v0.40.0",
-          "golang.org/x/net": "v0.62.0"
+          "golang.org/x/net": "v0.64.0"
         }
       }
     },
     "terraform-docs": {
       "0.25.1": {
         "module": "github.com/terraform-docs/terraform-docs",
-        "overrides": {}
+        "overrides": {
+          "golang.org/x/net": "v0.64.0"
+        }
       }
     },
     "tflint": {
@@ -46,14 +48,17 @@
           "go.opentelemetry.io/otel": "v1.47.0",
           "go.opentelemetry.io/otel/sdk": "v1.47.0",
           "go.opentelemetry.io/otel/trace": "v1.47.0",
-          "golang.org/x/crypto": "v0.59.0"
+          "golang.org/x/crypto": "v0.59.0",
+          "golang.org/x/net": "v0.64.0"
         }
       }
     },
     "yq": {
       "4.54.3": {
         "module": "github.com/mikefarah/yq/v4",
-        "overrides": {}
+        "overrides": {
+          "golang.org/x/net": "v0.64.0"
+        }
       }
     }
   },
@@ -211,11 +216,11 @@
       "python": "3.12",
       "requirement": "requests\npip-system-certs"
     },
-    "ldo-cli-0.12.0-py3.12": {
-      "file": "images/locks/ldo-cli-0.12.0-py3.12.txt",
+    "ldo-cli-0.15.0-py3.12": {
+      "file": "images/locks/ldo-cli-0.15.0-py3.12.txt",
       "overrides": {},
       "python": "3.12",
-      "requirement": "libre-devops-helpers==0.12.0\npip-system-certs"
+      "requirement": "libre-devops-helpers==0.15.0\npip-system-certs"
     }
   },
   "roles": {
@@ -454,10 +459,10 @@
       }
     },
     "ldo-cli": {
-      "0.12.0": {
+      "0.15.0": {
         "any": {
-          "sha256": "1210e09d884ea70a94a8c084191bbeb415b95ae42e810b8458d1a651dd375a99",
-          "url": "https://github.com/libre-devops/ldo-cli/releases/download/v0.12.0/libre_devops_helpers-0.12.0-py3-none-any.whl"
+          "sha256": "f314276e4562b5e0bde6c59562f4c44be05782b81bc6903f69fc2d436b776dcd",
+          "url": "https://github.com/libre-devops/ldo-cli/releases/download/v0.15.0/libre_devops_helpers-0.15.0-py3-none-any.whl"
         }
       }
     },
