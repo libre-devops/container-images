@@ -118,7 +118,7 @@ tools:
   # renovate: datasource=galaxy-collection depName=theforeman.foreman
   theforeman-foreman: 6.0.0
   # renovate: datasource=nuget depName=Az registryUrl=https://www.powershellgallery.com/api/v2/
-  az-powershell: 16.5.0
+  az-powershell: 17.1.0
   # renovate: datasource=nuget depName=Microsoft.Graph registryUrl=https://www.powershellgallery.com/api/v2/
   microsoft-graph: 2.41.2
   # renovate: datasource=nuget depName=Pester registryUrl=https://www.powershellgallery.com/api/v2/
