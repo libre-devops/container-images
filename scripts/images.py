@@ -607,13 +607,42 @@ def pin_go_toolchain(version: str) -> dict:
     return pinned
 
 
+def github_release(repo: str, tag: str, token: str | None) -> dict | None:
+    """A release's record from the GitHub API, or None when GitHub refuses to
+    give it to this caller.
+
+    GitHub can refuse a workflow's token for another organisation's public
+    repository, with HTTP 403, and still answer the same request made without
+    a token. So a refused token is retried without one. A request without a
+    token shares its hourly limit with everything else at the runner's
+    address, so that can be refused as well; the caller then works from the
+    release's download addresses, which need no API. Any other error, such as
+    a release that does not exist, is a failure."""
+    url = f"https://api.github.com/repos/{repo}/releases/tags/{tag}"
+    headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+    attempts = [{**headers, "Authorization": f"Bearer {token}"}] if token else []
+    for attempt in [*attempts, headers]:
+        try:
+            return http_json(url, headers=attempt)
+        except urllib.error.HTTPError as error:
+            if error.code not in (401, 403, 429):
+                raise Failure(f"cannot read release {tag} of {repo}: HTTP {error.code}") from None
+            try:
+                reason = str(json.load(error).get("message", ""))[:200]
+            except (OSError, ValueError, AttributeError):
+                reason = ""
+            how = "with the token" if "Authorization" in attempt else "without a token"
+            note(f"  {repo} {tag}: GitHub refused the request {how} (HTTP {error.code}{': ' + reason if reason else ''})")
+    return None
+
+
 def pin_azure_pipelines_agent(version: str, token: str | None) -> dict:
     """The agent's tarballs, with the SHA-256 Microsoft lists for each in the
     release notes of the matching GitHub release."""
-    headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-    body = http_json(f"https://api.github.com/repos/microsoft/azure-pipelines-agent/releases/tags/v{version}", headers=headers)["body"]
+    release = github_release("microsoft/azure-pipelines-agent", f"v{version}", token)
+    if release is None:
+        raise Failure(f"cannot read the release notes of azure-pipelines-agent v{version}, which list its SHA-256s")
+    body = release["body"]
     pinned = {}
     for arch, name in AZURE_PIPELINES_AGENT.items():
         asset = f"vsts-agent-{name}-{version}.tar.gz"
@@ -802,25 +831,28 @@ def pin_download(tool: str, version: str, token: str | None) -> dict:
         return pin_galaxy_collection(tool, version)
     repo, tag_pattern, asset_pattern, arches = DOWNLOADS[tool]
     tag = tag_pattern.format(v=version)
-    headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-    try:
-        release = http_json(f"https://api.github.com/repos/{repo}/releases/tags/{tag}", headers=headers)
-    except urllib.error.HTTPError as error:
-        raise Failure(f"cannot read release {tag} of {repo}: HTTP {error.code}") from None
-    assets = {a["name"]: a for a in release.get("assets", [])}
+    release = github_release(repo, tag, token)
+    assets = {a["name"]: a for a in (release or {}).get("assets", [])}
     pinned = {}
     for arch, name in arches.items():
         asset_name = asset_pattern.format(v=version, a=name)
-        asset = assets.get(asset_name)
-        if not asset:
-            raise Failure(f"{repo} {tag} has no asset {asset_name}")
-        url = asset["browser_download_url"]
-        digest = (asset.get("digest") or "").removeprefix("sha256:")
+        if release is None:
+            # No record to read: a release asset's address follows from its
+            # name, and the download itself gives the hash.
+            url = f"https://github.com/{repo}/releases/download/{tag}/{asset_name}"
+            digest = ""
+        else:
+            asset = assets.get(asset_name)
+            if not asset:
+                raise Failure(f"{repo} {tag} has no asset {asset_name}")
+            url = asset["browser_download_url"]
+            digest = (asset.get("digest") or "").removeprefix("sha256:")
         if not re.fullmatch(r"[0-9a-f]{64}", digest):
-            note(f"  {asset_name}: GitHub records no digest; hashing the download")
-            digest = sha256_of_url(url)
+            note(f"  {asset_name}: {'no release record' if release is None else 'GitHub records no digest'}; hashing the download")
+            try:
+                digest = sha256_of_url(url)
+            except urllib.error.HTTPError as error:
+                raise Failure(f"cannot download {asset_name} from release {tag} of {repo}: HTTP {error.code}") from None
         pinned[arch] = {"url": url, "sha256": digest}
         note(f"  {tool} {version} {arch}: {digest}")
     return pinned
