@@ -1095,9 +1095,13 @@ flowchart LR
   reports every finding in the repository's Security tab, and starts a rebuild if a published
   image fails the gate.
 - **Fixes as soon as they exist.** Every day, the Pins workflow re-resolves the base images,
-  re-audits every pinned dependency and opens a pull request with any fix, which merges itself
-  and releases once Build passes. Renovate raises security updates immediately, outside its
-  weekly schedule, and merges any update but a major one once its checks pass.
+  re-audits every pinned dependency, moves Go to its newest patch release if the pinned one has
+  a known vulnerability, and opens a pull request with any fix, which merges itself and releases
+  once every image builds and passes its smoke tests. A scan finding the refresh cannot fix does
+  not hold it back: the release applies the gate to each image version by itself, so the images
+  that pass are published with the fixes and the one with the finding waits for its own.
+  Renovate raises security updates immediately, outside its weekly schedule, and merges any
+  update but a major one once its checks pass.
 
 ### Vulnerability handling policy
 
@@ -1233,7 +1237,7 @@ You need Docker or Podman, [just](https://just.systems) and [uv](https://docs.as
 
 | Workflow | Runs on | Does | Publishes |
 | --- | --- | --- | --- |
-| [Build](./.github/workflows/build.yml) | Every pull request; started by Pins and Release; pushes to `main` (the check only) | Check, build every version for both platforms, smoke test, scan; merge the pull requests Pins and Release open, once they pass | No |
+| [Build](./.github/workflows/build.yml) | Every pull request; started by Pins and Release; pushes to `main` (the check only) | Check, build every version for both platforms, smoke test, scan; merge the pull requests Pins and Release open, once every image builds and passes its smoke tests | No |
 | [Release](./.github/workflows/release.yml) | Merges to `main` that change the images, not only docs or workflows (Build starts it after merging the pins refresh), Mondays 03:00 UTC, on demand, and Scan | Build once per platform, test and scan the pushed digest, tag both registries, sign, open a pull request with the new digests | Yes |
 | [Pins](./.github/workflows/pins.yml) | Pull requests that change `versions.yml`; daily 02:00 UTC | Repin and patch on the branch and re-run Build; daily, refresh base digests and patches as a pull request, and re-run Build on it | No |
 | [Scan](./.github/workflows/scan.yml) | Daily 06:00 UTC | Rescan every published image, report to the Security tab, rebuild if needed | No |
@@ -1254,7 +1258,8 @@ it. The CI matrix, tags, tests and README follow from `versions.yml`.
 | SHA-256 of every download, per platform | `versions.lock.json` | The Pins workflow, on every pull request branch in this repository that changes `versions.yml` |
 | Fixed versions of vulnerable Go dependencies | `versions.lock.json` | The Pins workflow, on those branches and every day |
 | Hash-locked Python dependencies | `images/locks/` | The Pins workflow, on those branches and every day |
-| Base image digests | `versions.yml` | The Pins workflow, every day, as a pull request that merges itself once Build passes |
+| Base image digests | `versions.yml` | The Pins workflow, every day, as a pull request that merges itself once every image builds and passes its smoke tests |
+| The Go that builds the Go tools | `versions.yml` (`tools.go`) | Renovate, weekly; and the Pins workflow, every day, when the pinned release has a known vulnerability: it moves to the newest patch release of the same minor line |
 | Terraform providers in `azure-terraform` | `versions.yml` (`terraform_providers`), and their SHA-256 in `versions.lock.json` | The Pins workflow, every day: the newest three minor releases, each pinned once its signed checksums verify |
 | Galaxy roles in `cicd-helper` | `versions.yml` (`ansible_roles`), and the SHA-256 of each release's archive in `versions.lock.json` | The Pins workflow, every day: every role in the namespace, at its newest release |
 | GitHub Actions | the workflows, by commit SHA | Renovate |

@@ -23,7 +23,8 @@ Commands:
     vex IMAGE [VER] [--base] -o F    Write the base image publisher's VEX, re-stated for our images.
     dockerhub                        Ensure every Docker Hub repository exists, is public, and has its overview.
     lock [--check]                   Pin every download, and patch known vulnerabilities.
-    pin                              Re-resolve every base image tag to its digest.
+    pin                              Re-resolve every base image tag to its digest, the providers and roles to
+                                     their newest releases, and Go to the patch release that fixes it.
     docs [--check]                   Write README.md from HEADER.md.
     record DIR                       Merge release records from DIR into releases.json.
 
@@ -1361,10 +1362,34 @@ def pin_roles(lines: list[str], cfg: Config) -> list[str]:
     return lines[: start + 1] + block + lines[end:]
 
 
+def patched_go(current: str) -> str:
+    """The Go to build with: `current`, unless it has a known vulnerability
+    with a fix, and then the newest release on the same minor line.
+
+    Every image carries tools built with this Go, so a flaw in its standard
+    library fails the scan gate for all of them at once, and so for the base
+    image refresh that the same pull request carries. Renovate brings Go's
+    other releases, weekly; a security fix cannot wait for that. A new minor
+    line stays Renovate's to propose."""
+    fixes, _ = osv_fixes("Go", [("stdlib", current)])
+    if not fixes:
+        return current
+    line = ".".join(current.split(".")[:2])
+    releases = http_json("https://go.dev/dl/?mode=json&include=all")
+    patches = [
+        r["version"].removeprefix("go")
+        for r in releases
+        if r.get("stable") and re.fullmatch(rf"go{re.escape(line)}(\.\d+)?", r["version"])
+    ]
+    newest = max(patches, key=semver_key, default=current)
+    return newest if semver_key(newest) > semver_key(current) else current
+
+
 def cmd_pin(cfg: Config) -> None:
     """Re-resolve every tag under bases and portability to its digest, the
     versions of every provider under terraform_providers, and the roles under
-    ansible_roles, editing versions.yml in place so its comments survive."""
+    ansible_roles, and move Go to the release that fixes its known
+    vulnerabilities, editing versions.yml in place so its comments survive."""
     lines = pin_roles(VERSIONS.read_text().splitlines(keepends=True), cfg)
     section = None
     published = {e.base_key for e in cfg.entries()}
@@ -1372,6 +1397,14 @@ def cmd_pin(cfg: Config) -> None:
         top = re.match(r"^([A-Za-z][\w-]*):", line)
         if top:
             section = top.group(1)
+            continue
+        if section == "tools":
+            match = re.match(r"^(\s+)go:\s*(\S+)\s*$", line)
+            if match:
+                indent, current = match.groups()
+                new = patched_go(current)
+                note(f"go: {new} ({'unchanged' if new == current else f'was {current}, which has known vulnerabilities'})")
+                lines[i] = f"{indent}go: {new}\n"
             continue
         if section == "terraform_providers":
             match = re.match(r"^(\s+)([\w.-]+/[\w.-]+):\s*\[(.*)\]\s*$", line)

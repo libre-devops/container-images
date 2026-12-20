@@ -12,7 +12,11 @@
 #     it on any pull request branch in this repository that changes a
 #     version, so nobody recomputes a hash by hand.
 #   - Base image digests below are written by `just pin`. The Pins workflow
-#     refreshes them every Sunday and opens a pull request.
+#     refreshes them every day and opens a pull request.
+#   - `just pin` also moves `go` to the newest patch release of its minor line
+#     when the pinned one has a known vulnerability, so a fix in Go's standard
+#     library, which every image's tools are built with, arrives with that
+#     day's refresh rather than with Renovate's weekly pull request.
 
 registries:
   - ghcr.io/libre-devops
