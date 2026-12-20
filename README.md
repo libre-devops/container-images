@@ -1098,13 +1098,14 @@ expiry date, after which the finding fails the gate again. In force:
 
 | Findings | Where | Why accepted | Expires |
 | --- | --- | --- | --- |
-| CVE-2026-84008 in System.Security.Cryptography.Pkcs 9.0.10 | The Azure Pipelines agent's bundled .NET libraries (`azure-pipelines-agent`) | Only Microsoft can update it, in an agent release; this finding applies | 2026-12-13 |
-| CVE-2026-114149 in Microsoft.AspNetCore.WebUtilities 8.0.25 | The GitHub Actions runner's bundled libraries (`github-runner`) | Only GitHub can update it, in a runner release; this finding applies | 2026-12-13 |
-| CVE-2026-116587 in go-jose 4.1.4, CVE-2026-78661 and CVE-2026-78669 in golang.org/x/net 0.58.0 | The Go modules built into GitLab Runner 19.5.3 (`gitlab-runner`) | Only GitLab can rebuild it; its main branch has both fixes, for 19.6; these findings apply | 2026-12-13 |
-| CVE-2026-84008 in System.Security.Cryptography.Pkcs; CVE-2026-96222, CVE-2026-96958, CVE-2026-96959 and CVE-2026-96960 in System.Security.Cryptography.Xml | The PowerShell language worker that Azure Functions Core Tools 4.16.1 bundles (`azure-cli:functions`) | Only Microsoft can update it, in a Core Tools release; these findings apply | 2026-12-16 |
+| CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049 and CVE-2026-97053 in Go 1.26.11's standard library and golang.org/x/net 0.62.0 | The Terraform 1.17.3 binary that tenv installs (`terraform`, `azure-terraform`, `toolbox`, `cicd-helper` and the agents' toolbox flavours) | Only HashiCorp can rebuild it; these findings apply | 2027-01-19 |
+| The same five, in Go 1.26.11's standard library and golang.org/x/net 0.63.0 | The GitLab Runner 19.7.0 binary (`gitlab-runner`) | Only GitLab can rebuild it; these findings apply | 2027-01-19 |
+| CVE-2026-128145 and CVE-2026-136570 in System.Text.Json 10.0.3 | The Microsoft.Graph 2.42.0 PowerShell modules (`powershell`, `toolbox`, `cicd-helper` and the agents' toolbox flavours) | Only Microsoft can update it, in a Microsoft.Graph release; these findings apply | 2027-01-19 |
+| CVE-2026-128145, CVE-2026-133284, CVE-2026-133285, CVE-2026-133290 and CVE-2026-136570 in the .NET runtime 10.0.15 | The Azure Pipelines agent 5.283.1's bundled runtime (`azure-pipelines-agent`) | Only Microsoft can update it, in an agent release; these findings apply | 2027-01-19 |
+| The same five in the .NET runtime 10.0.15; CVE-2026-133289, CVE-2026-133298 and CVE-2026-136568 in the ASP.NET Core runtime 10.0.15; CVE-2026-133292 in Microsoft.AspNetCore.Mvc.NewtonsoftJson 10.0.0 | Azure Functions Core Tools 4.17.0 (`azure-cli:functions`) | Only Microsoft can update it, in a Core Tools release; these findings apply | 2027-01-19 |
 
-Renovate brings in each agent and Core Tools release as it appears; an exception whose finding is gone has no
-effect, and is removed.
+Each is pinned at its publisher's newest release. Renovate brings in the next one as it appears;
+an exception whose finding is gone has no effect, and is removed.
 
 ### Verifying an image
 
