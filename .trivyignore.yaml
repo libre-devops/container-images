@@ -10,61 +10,125 @@
 #     statement: Not reachable; the vulnerable function is never called.
 #     expired_at: 2027-01-31
 vulnerabilities:
-  # The Azure Pipelines agent and the GitHub Actions runner each ship their own
-  # .NET runtime and libraries, which only Microsoft and GitHub can update.
-  # These findings apply. They were accepted by the maintainer on 2026-11-13,
-  # for 30 days, so the agent images could ship while a release with patched
-  # .NET is awaited; Renovate brings that release in. Paths are limited to the
-  # agents' own manifests.
-  - id: CVE-2026-84008
+  # Each of these is inside something another publisher builds and only they
+  # can rebuild, pinned here at its newest release. The findings apply. They
+  # were accepted by the maintainer on 2026-12-20, for 30 days, so that the
+  # images could ship their other fixes while a release with each fix is
+  # awaited; Renovate brings that release in, and the entry is then removed.
+  # Paths are limited to the bundle's own files, so the same flaw anywhere
+  # else in an image still fails the gate.
+  #
+  # Terraform is HashiCorp's binary, which tenv installs as the default.
+  - id: CVE-2026-97044
+    paths: ["home/app/.tenv/Terraform/*/terraform"]
+    statement: Terraform 1.17.3 is built with Go 1.26.11 and golang.org/x/net 0.62.0; fixed in Go 1.26.12 and x/net 0.64.0, awaiting a Terraform release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-97047
+    paths: ["home/app/.tenv/Terraform/*/terraform"]
+    statement: Terraform 1.17.3 is built with Go 1.26.11 and golang.org/x/net 0.62.0; fixed in Go 1.26.12 and x/net 0.64.0, awaiting a Terraform release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-97048
+    paths: ["home/app/.tenv/Terraform/*/terraform"]
+    statement: Terraform 1.17.3 is built with Go 1.26.11; fixed in Go 1.26.12, awaiting a Terraform release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-97049
+    paths: ["home/app/.tenv/Terraform/*/terraform"]
+    statement: Terraform 1.17.3 is built with Go 1.26.11; fixed in Go 1.26.12, awaiting a Terraform release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-97053
+    paths: ["home/app/.tenv/Terraform/*/terraform"]
+    statement: Terraform 1.17.3 is built with Go 1.26.11; fixed in Go 1.26.12, awaiting a Terraform release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  # GitLab Runner is one Go binary built by GitLab.
+  - id: CVE-2026-97044
+    paths: ["usr/local/bin/gitlab-runner"]
+    statement: GitLab Runner 19.7.0 is built with Go 1.26.11 and golang.org/x/net 0.63.0; fixed in Go 1.26.12 and x/net 0.64.0, awaiting a runner release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-97047
+    paths: ["usr/local/bin/gitlab-runner"]
+    statement: GitLab Runner 19.7.0 is built with Go 1.26.11 and golang.org/x/net 0.63.0; fixed in Go 1.26.12 and x/net 0.64.0, awaiting a runner release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-97048
+    paths: ["usr/local/bin/gitlab-runner"]
+    statement: GitLab Runner 19.7.0 is built with Go 1.26.11; fixed in Go 1.26.12, awaiting a runner release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-97049
+    paths: ["usr/local/bin/gitlab-runner"]
+    statement: GitLab Runner 19.7.0 is built with Go 1.26.11; fixed in Go 1.26.12, awaiting a runner release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-97053
+    paths: ["usr/local/bin/gitlab-runner"]
+    statement: GitLab Runner 19.7.0 is built with Go 1.26.11; fixed in Go 1.26.12, awaiting a runner release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  # The Microsoft.Graph PowerShell modules list the libraries they were built
+  # against, and the authentication module ships its own copy of this one.
+  - id: CVE-2026-128145
+    paths: ["usr/local/share/powershell/Modules/Microsoft.Graph.*/*/bin/*.deps.json"]
+    statement: Microsoft.Graph 2.42.0 is built against System.Text.Json 10.0.3; fixed in 10.0.16, awaiting a Microsoft.Graph release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-136570
+    paths: ["usr/local/share/powershell/Modules/Microsoft.Graph.*/*/bin/*.deps.json"]
+    statement: Microsoft.Graph 2.42.0 is built against System.Text.Json 10.0.3; fixed in 10.0.16, awaiting a Microsoft.Graph release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  # The Azure Pipelines agent ships its own .NET runtime.
+  - id: CVE-2026-128145
     paths: ["opt/azure-pipelines-agent/bin/*.deps.json"]
-    statement: Azure Pipelines agent 5.282.0 bundles System.Security.Cryptography.Pkcs 9.0.10; fixed in 9.0.21, awaiting an agent release. Accepted risk, time-boxed.
-    expired_at: 2026-12-13
-  - id: CVE-2026-114149
-    paths: ["opt/actions-runner/bin/*.deps.json"]
-    statement: GitHub Actions runner 2.338.2 bundles Microsoft.AspNetCore.WebUtilities 8.0.25; fixed in 8.0.34, awaiting a runner release. Accepted risk, time-boxed.
-    expired_at: 2026-12-13
-  # GitLab Runner is one Go binary built by GitLab, with these modules
-  # compiled in, which only GitLab can rebuild. These findings apply. They
-  # were accepted by the maintainer on 2026-11-15, on the same terms as the
-  # agents' above; GitLab's main branch already has both fixes, for 19.6.
-  - id: CVE-2026-116587
-    paths: ["usr/local/bin/gitlab-runner"]
-    statement: GitLab Runner 19.5.3 is built with github.com/go-jose/go-jose/v4 4.1.4; fixed in 4.1.6, awaiting a runner release. Accepted risk, time-boxed.
-    expired_at: 2026-12-13
-  - id: CVE-2026-78661
-    paths: ["usr/local/bin/gitlab-runner"]
-    statement: GitLab Runner 19.5.3 is built with golang.org/x/net 0.58.0; fixed in 0.62.0, awaiting a runner release. Accepted risk, time-boxed.
-    expired_at: 2026-12-13
-  - id: CVE-2026-78669
-    paths: ["usr/local/bin/gitlab-runner"]
-    statement: GitLab Runner 19.5.3 is built with golang.org/x/net 0.58.0; fixed in 0.60.0, awaiting a runner release. Accepted risk, time-boxed.
-    expired_at: 2026-12-13
-  # Azure Functions Core Tools' PowerShell language worker (azure-cli's
-  # functions flavour) bundles its own .NET libraries, which only Microsoft
-  # can update, in a Core Tools release. These findings apply. They were
-  # accepted by the maintainer on 2026-11-16, on the same terms as the
-  # agents' above. Paths are limited to the worker's own manifests.
-  - id: CVE-2026-84008
-    paths: ["opt/azure-functions-core-tools/workers/powershell/*/*.deps.json"]
-    statement: Azure Functions Core Tools 4.16.1's PowerShell workers bundle System.Security.Cryptography.Pkcs 8.0.1 and 10.0.10; fixed in 8.0.2 and 10.0.13, awaiting a Core Tools release. Accepted risk, time-boxed.
-    expired_at: 2026-12-16
-  - id: CVE-2026-96222
-    paths: ["opt/azure-functions-core-tools/workers/powershell/*/*.deps.json"]
-    statement: Azure Functions Core Tools 4.16.1's PowerShell 7.4 worker bundles System.Security.Cryptography.Xml 8.0.4; fixed in 8.0.5, awaiting a Core Tools release. Accepted risk, time-boxed.
-    expired_at: 2026-12-16
-  - id: CVE-2026-96958
-    paths: ["opt/azure-functions-core-tools/workers/powershell/*/*.deps.json"]
-    statement: Azure Functions Core Tools 4.16.1's PowerShell workers bundle System.Security.Cryptography.Xml 8.0.4 and 10.0.10; fixed in 8.0.5 and 10.0.13, awaiting a Core Tools release. Accepted risk, time-boxed.
-    expired_at: 2026-12-16
-  - id: CVE-2026-96959
-    paths: ["opt/azure-functions-core-tools/workers/powershell/*/*.deps.json"]
-    statement: Azure Functions Core Tools 4.16.1's PowerShell workers bundle System.Security.Cryptography.Xml 8.0.4 and 10.0.10; fixed in 8.0.5 and 10.0.13, awaiting a Core Tools release. Accepted risk, time-boxed.
-    expired_at: 2026-12-16
-  - id: CVE-2026-96960
-    paths: ["opt/azure-functions-core-tools/workers/powershell/*/*.deps.json"]
-    statement: Azure Functions Core Tools 4.16.1's PowerShell workers bundle System.Security.Cryptography.Xml 8.0.4 and 10.0.10; fixed in 8.0.5 and 10.0.13, awaiting a Core Tools release. Accepted risk, time-boxed.
-    expired_at: 2026-12-16
+    statement: Azure Pipelines agent 5.283.1 bundles the .NET runtime 10.0.15; fixed in 10.0.16, awaiting an agent release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-133284
+    paths: ["opt/azure-pipelines-agent/bin/*.deps.json"]
+    statement: Azure Pipelines agent 5.283.1 bundles the .NET runtime 10.0.15; fixed in 10.0.16, awaiting an agent release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-133285
+    paths: ["opt/azure-pipelines-agent/bin/*.deps.json"]
+    statement: Azure Pipelines agent 5.283.1 bundles the .NET runtime 10.0.15; fixed in 10.0.16, awaiting an agent release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-133290
+    paths: ["opt/azure-pipelines-agent/bin/*.deps.json"]
+    statement: Azure Pipelines agent 5.283.1 bundles the .NET runtime 10.0.15; fixed in 10.0.16, awaiting an agent release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-136570
+    paths: ["opt/azure-pipelines-agent/bin/*.deps.json"]
+    statement: Azure Pipelines agent 5.283.1 bundles the .NET runtime 10.0.15; fixed in 10.0.16, awaiting an agent release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  # Azure Functions Core Tools (azure-cli's functions flavour) ships its own
+  # .NET and ASP.NET Core runtimes.
+  - id: CVE-2026-128145
+    paths: ["opt/azure-functions-core-tools/func.deps.json"]
+    statement: Azure Functions Core Tools 4.17.0 bundles the .NET runtime 10.0.15; fixed in 10.0.16, awaiting a Core Tools release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-133284
+    paths: ["opt/azure-functions-core-tools/func.deps.json"]
+    statement: Azure Functions Core Tools 4.17.0 bundles the .NET runtime 10.0.15; fixed in 10.0.16, awaiting a Core Tools release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-133285
+    paths: ["opt/azure-functions-core-tools/func.deps.json"]
+    statement: Azure Functions Core Tools 4.17.0 bundles the .NET runtime 10.0.15; fixed in 10.0.16, awaiting a Core Tools release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-133290
+    paths: ["opt/azure-functions-core-tools/func.deps.json"]
+    statement: Azure Functions Core Tools 4.17.0 bundles the .NET runtime 10.0.15; fixed in 10.0.16, awaiting a Core Tools release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-136570
+    paths: ["opt/azure-functions-core-tools/func.deps.json"]
+    statement: Azure Functions Core Tools 4.17.0 bundles the .NET runtime 10.0.15; fixed in 10.0.16, awaiting a Core Tools release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-133289
+    paths: ["opt/azure-functions-core-tools/func.deps.json"]
+    statement: Azure Functions Core Tools 4.17.0 bundles the ASP.NET Core runtime 10.0.15; fixed in 10.0.16, awaiting a Core Tools release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-133298
+    paths: ["opt/azure-functions-core-tools/func.deps.json"]
+    statement: Azure Functions Core Tools 4.17.0 bundles the ASP.NET Core runtime 10.0.15; fixed in 10.0.16, awaiting a Core Tools release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-136568
+    paths: ["opt/azure-functions-core-tools/func.deps.json"]
+    statement: Azure Functions Core Tools 4.17.0 bundles the ASP.NET Core runtime 10.0.15; fixed in 10.0.16, awaiting a Core Tools release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
+  - id: CVE-2026-133292
+    paths: ["opt/azure-functions-core-tools/func.deps.json"]
+    statement: Azure Functions Core Tools 4.17.0 bundles Microsoft.AspNetCore.Mvc.NewtonsoftJson 10.0.0; fixed in 10.0.16, awaiting a Core Tools release. Accepted risk, time-boxed.
+    expired_at: 2027-01-19
 
 # Kubernetes examples for Podman in a container (examples/kubernetes): not
 # part of any image, and these settings are what running Podman in a pod

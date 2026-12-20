@@ -10,11 +10,13 @@ name: Pins
 # themselves; Build tells them to.
 #
 # Every day, and on demand: re-resolves every base image tag to its current
-# digest, re-audits every pinned dependency against OSV, then repins and
-# regenerates the same way, on a pull request of its own. Daily, so that a
+# digest, moves Go to its newest patch release if the pinned one has a known
+# vulnerability, re-audits every pinned dependency against OSV, then repins
+# and regenerates the same way, on a pull request of its own. Daily, so that a
 # fix lands as soon as it exists. Build runs on that pull request every day,
-# changed or not, so a run lost to a network error is retried; once Build
-# passes it merges the pull request and starts Release.
+# changed or not, so a run lost to a network error is retried; once every
+# image builds and passes its smoke tests it merges the pull request and
+# starts Release, which applies the scan gate to each image version.
 
 on:
   pull_request:
@@ -112,9 +114,11 @@ jobs:
           body: |
             Daily refresh: every base image tag in `versions.yml` re-resolved to its current
             digest, the Terraform providers and Galaxy roles re-resolved to their newest
-            releases, and every pinned dependency re-audited against OSV, with any newly fixed
-            vulnerability patched. Build runs on this every day; once it passes, it merges
-            this pull request and starts Release. Nothing here needs a person.
+            releases, Go moved to its newest patch release if the pinned one has a known
+            vulnerability, and every pinned dependency re-audited against OSV, with any newly
+            fixed vulnerability patched. Build runs on this every day; once every image builds
+            and passes its smoke tests, it merges this pull request and starts Release, which
+            publishes each image version that passes the scan gate. Nothing here needs a person.
       - name: Start Build on the pull request
         if: steps.pr.outputs.pull-request-number != '' && steps.pr.outputs.pull-request-operation != 'closed'
         env:

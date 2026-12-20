@@ -1030,9 +1030,13 @@ flowchart LR
   reports every finding in the repository's Security tab, and starts a rebuild if a published
   image fails the gate.
 - **Fixes as soon as they exist.** Every day, the Pins workflow re-resolves the base images,
-  re-audits every pinned dependency and opens a pull request with any fix, which merges itself
-  and releases once Build passes. Renovate raises security updates immediately, outside its
-  weekly schedule, and merges any update but a major one once its checks pass.
+  re-audits every pinned dependency, moves Go to its newest patch release if the pinned one has
+  a known vulnerability, and opens a pull request with any fix, which merges itself and releases
+  once every image builds and passes its smoke tests. A scan finding the refresh cannot fix does
+  not hold it back: the release applies the gate to each image version by itself, so the images
+  that pass are published with the fixes and the one with the finding waits for its own.
+  Renovate raises security updates immediately, outside its weekly schedule, and merges any
+  update but a major one once its checks pass.
 
 ### Vulnerability handling policy
 
@@ -1050,13 +1054,14 @@ expiry date, after which the finding fails the gate again. In force:
 
 | Findings | Where | Why accepted | Expires |
 | --- | --- | --- | --- |
-| CVE-2026-84008 in System.Security.Cryptography.Pkcs 9.0.10 | The Azure Pipelines agent's bundled .NET libraries (`azure-pipelines-agent`) | Only Microsoft can update it, in an agent release; this finding applies | 2026-12-13 |
-| CVE-2026-114149 in Microsoft.AspNetCore.WebUtilities 8.0.25 | The GitHub Actions runner's bundled libraries (`github-runner`) | Only GitHub can update it, in a runner release; this finding applies | 2026-12-13 |
-| CVE-2026-116587 in go-jose 4.1.4, CVE-2026-78661 and CVE-2026-78669 in golang.org/x/net 0.58.0 | The Go modules built into GitLab Runner 19.5.3 (`gitlab-runner`) | Only GitLab can rebuild it; its main branch has both fixes, for 19.6; these findings apply | 2026-12-13 |
-| CVE-2026-84008 in System.Security.Cryptography.Pkcs; CVE-2026-96222, CVE-2026-96958, CVE-2026-96959 and CVE-2026-96960 in System.Security.Cryptography.Xml | The PowerShell language worker that Azure Functions Core Tools 4.16.1 bundles (`azure-cli:functions`) | Only Microsoft can update it, in a Core Tools release; these findings apply | 2026-12-16 |
+| CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049 and CVE-2026-97053 in Go 1.26.11's standard library and golang.org/x/net 0.62.0 | The Terraform 1.17.3 binary that tenv installs (`terraform`, `azure-terraform`, `toolbox`, `cicd-helper` and the agents' toolbox flavours) | Only HashiCorp can rebuild it; these findings apply | 2027-01-19 |
+| The same five, in Go 1.26.11's standard library and golang.org/x/net 0.63.0 | The GitLab Runner 19.7.0 binary (`gitlab-runner`) | Only GitLab can rebuild it; these findings apply | 2027-01-19 |
+| CVE-2026-128145 and CVE-2026-136570 in System.Text.Json 10.0.3 | The Microsoft.Graph 2.42.0 PowerShell modules (`powershell`, `toolbox`, `cicd-helper` and the agents' toolbox flavours) | Only Microsoft can update it, in a Microsoft.Graph release; these findings apply | 2027-01-19 |
+| CVE-2026-128145, CVE-2026-133284, CVE-2026-133285, CVE-2026-133290 and CVE-2026-136570 in the .NET runtime 10.0.15 | The Azure Pipelines agent 5.283.1's bundled runtime (`azure-pipelines-agent`) | Only Microsoft can update it, in an agent release; these findings apply | 2027-01-19 |
+| The same five in the .NET runtime 10.0.15; CVE-2026-133289, CVE-2026-133298 and CVE-2026-136568 in the ASP.NET Core runtime 10.0.15; CVE-2026-133292 in Microsoft.AspNetCore.Mvc.NewtonsoftJson 10.0.0 | Azure Functions Core Tools 4.17.0 (`azure-cli:functions`) | Only Microsoft can update it, in a Core Tools release; these findings apply | 2027-01-19 |
 
-Renovate brings in each agent and Core Tools release as it appears; an exception whose finding is gone has no
-effect, and is removed.
+Each is pinned at its publisher's newest release. Renovate brings in the next one as it appears;
+an exception whose finding is gone has no effect, and is removed.
 
 ### Verifying an image
 
@@ -1168,7 +1173,7 @@ You need Docker or Podman, [just](https://just.systems) and [uv](https://docs.as
 
 | Workflow | Runs on | Does | Publishes |
 | --- | --- | --- | --- |
-| [Build](./.github/workflows/build.yml) | Every pull request; started by Pins and Release; pushes to `main` (the check only) | Check, build every version for both platforms, smoke test, scan; merge the pull requests Pins and Release open, once they pass | No |
+| [Build](./.github/workflows/build.yml) | Every pull request; started by Pins and Release; pushes to `main` (the check only) | Check, build every version for both platforms, smoke test, scan; merge the pull requests Pins and Release open, once every image builds and passes its smoke tests | No |
 | [Release](./.github/workflows/release.yml) | Merges to `main` that change the images, not only docs or workflows (Build starts it after merging the pins refresh), Mondays 03:00 UTC, on demand, and Scan | Build once per platform, test and scan the pushed digest, tag both registries, sign, open a pull request with the new digests | Yes |
 | [Pins](./.github/workflows/pins.yml) | Pull requests that change `versions.yml`; daily 02:00 UTC | Repin and patch on the branch and re-run Build; daily, refresh base digests and patches as a pull request, and re-run Build on it | No |
 | [Scan](./.github/workflows/scan.yml) | Daily 06:00 UTC | Rescan every published image, report to the Security tab, rebuild if needed | No |
@@ -1189,7 +1194,8 @@ it. The CI matrix, tags, tests and README follow from `versions.yml`.
 | SHA-256 of every download, per platform | `versions.lock.json` | The Pins workflow, on every pull request branch in this repository that changes `versions.yml` |
 | Fixed versions of vulnerable Go dependencies | `versions.lock.json` | The Pins workflow, on those branches and every day |
 | Hash-locked Python dependencies | `images/locks/` | The Pins workflow, on those branches and every day |
-| Base image digests | `versions.yml` | The Pins workflow, every day, as a pull request that merges itself once Build passes |
+| Base image digests | `versions.yml` | The Pins workflow, every day, as a pull request that merges itself once every image builds and passes its smoke tests |
+| The Go that builds the Go tools | `versions.yml` (`tools.go`) | Renovate, weekly; and the Pins workflow, every day, when the pinned release has a known vulnerability: it moves to the newest patch release of the same minor line |
 | Terraform providers in `azure-terraform` | `versions.yml` (`terraform_providers`), and their SHA-256 in `versions.lock.json` | The Pins workflow, every day: the newest three minor releases, each pinned once its signed checksums verify |
 | Galaxy roles in `cicd-helper` | `versions.yml` (`ansible_roles`), and the SHA-256 of each release's archive in `versions.lock.json` | The Pins workflow, every day: every role in the namespace, at its newest release |
 | GitHub Actions | the workflows, by commit SHA | Renovate |

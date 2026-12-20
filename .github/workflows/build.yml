@@ -10,7 +10,9 @@ name: Build
 # push to a branch, because a push made with GITHUB_TOKEN does not trigger
 # workflows by itself. On their own branches (the daily pins refresh and the
 # README tables after a release) a passing run merges the pull request, so
-# nobody has to.
+# nobody has to. There, a scan finding is reported but does not fail the run
+# (see the Scan step): Release holds back any image version that fails the
+# gate.
 
 on:
   pull_request:
@@ -99,7 +101,14 @@ jobs:
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
       - name: Smoke test
         run: tests/run.sh "$IMAGE" "$REF" "$VERSION"
+      # On the workflows' own pull requests (the daily pins refresh and the
+      # README tables) a finding is reported here but does not fail the job.
+      # The refresh only brings fixes in, and holding it back for a finding it
+      # cannot fix leaves main on old base images, which fails every image's
+      # release, not only the one with the finding. Release applies the gate
+      # to each image version by itself, so nothing that fails it is published.
       - name: Scan
+        continue-on-error: ${{ github.event_name == 'workflow_dispatch' && (github.ref_name == 'pins/refresh' || github.ref_name == 'release/readme-tables') }}
         run: scripts/scan.sh "$REF" "$IMAGE" "$VERSION"
 
   # One stable check name to require in branch protection.
