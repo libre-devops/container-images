@@ -206,11 +206,11 @@
       "python": "3.12",
       "requirement": "requests\npip-system-certs"
     },
-    "ldo-cli-0.16.0-py3.12": {
-      "file": "images/locks/ldo-cli-0.16.0-py3.12.txt",
+    "ldo-cli-0.18.0-py3.12": {
+      "file": "images/locks/ldo-cli-0.18.0-py3.12.txt",
       "overrides": {},
       "python": "3.12",
-      "requirement": "libre-devops-helpers==0.16.0\npip-system-certs"
+      "requirement": "libre-devops-helpers==0.18.0\npip-system-certs"
     }
   },
   "roles": {
@@ -455,10 +455,10 @@
       }
     },
     "ldo-cli": {
-      "0.16.0": {
+      "0.18.0": {
         "any": {
-          "sha256": "eb177ddf90bfc94364071c2ee635c2d5c3fee050b3817d4cf583d49d10cefb83",
-          "url": "https://github.com/libre-devops/ldo-cli/releases/download/v0.16.0/libre_devops_helpers-0.16.0-py3-none-any.whl"
+          "sha256": "cbce1fa1fb324c94011a37a98bce23457d71f89e62b80a40c80c385c69d1c0e3",
+          "url": "https://github.com/libre-devops/ldo-cli/releases/download/v0.18.0/libre_devops_helpers-0.18.0-py3-none-any.whl"
         }
       }
     },
