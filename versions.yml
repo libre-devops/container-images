@@ -84,7 +84,7 @@ tools:
   # renovate: datasource=github-releases depName=jqlang/jq extractVersion=^jq-(?<version>.+)$
   jq: 1.8.2
   # renovate: datasource=github-releases depName=astral-sh/uv
-  uv: 0.13.17
+  uv: 0.14.0
   # renovate: datasource=github-releases depName=tofuutils/tenv extractVersion=^v(?<version>.+)$
   tenv: 4.16.9
   # renovate: datasource=github-releases depName=terraform-linters/tflint extractVersion=^v(?<version>.+)$
@@ -137,7 +137,7 @@ tools:
   # renovate: datasource=github-releases depName=hadolint/hadolint extractVersion=^v(?<version>.+)$
   hadolint: 2.16.1
   # renovate: datasource=github-releases depName=sigstore/cosign extractVersion=^v(?<version>.+)$
-  cosign: 3.1.6
+  cosign: 3.1.7
   # renovate: datasource=github-releases depName=zizmorcore/zizmor extractVersion=^v(?<version>.+)$
   zizmor: 1.33.1
   # renovate: datasource=github-releases depName=rhysd/actionlint extractVersion=^v(?<version>.+)$
