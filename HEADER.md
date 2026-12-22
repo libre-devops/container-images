@@ -338,6 +338,11 @@ docker run --rm -it --user "$(id -u):0" -v "$PWD:/work" -v "$HOME/.azure:/home/a
 Podman images need a few more flags (see [Podman in a container](#podman-in-a-container)),
 and the CI agents have their own section ([Self-hosted CI agents](#self-hosted-ci-agents)).
 
+To run them in a VM instead of on your own machine, start one from
+[vagrant-boxes](https://github.com/libre-devops/vagrant-boxes): its hardened Linux boxes have
+podman, and its [examples](https://github.com/libre-devops/vagrant-boxes/tree/main/examples) use
+`toolbox` as a shell and `ansible` to provision the VM.
+
 ### Docker Compose
 
 Starting points in [`examples/compose/`](./examples/compose):
