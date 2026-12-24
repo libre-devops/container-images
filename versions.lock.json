@@ -233,6 +233,12 @@
         "url": "https://github.com/libre-devops/ansible-role-entra-device-groups/archive/refs/tags/1.0.0.tar.gz"
       }
     },
+    "libre_devops.mde_detection_test": {
+      "0.2.0": {
+        "sha256": "8f9eecfabe1c6ee51b81e7e2c59738d4d760cec3550941c6be8e30210122be32",
+        "url": "https://github.com/libre-devops/ansible-role-mde-detection-test/archive/refs/tags/0.2.0.tar.gz"
+      }
+    },
     "libre_devops.mde_linux": {
       "1.2.0": {
         "sha256": "cc89d4cc4ad89de49b9cd7cffcb335c2c57d07f9e4fcff64891a8ea2a238652d",
@@ -263,6 +269,12 @@
         "url": "https://github.com/libre-devops/ansible-role-python/archive/refs/tags/1.1.0.tar.gz"
       }
     },
+    "libre_devops.qemu_host": {
+      "1.0.1": {
+        "sha256": "0afcf1ae896a328d135be2d7d963f74dcf135ab4fa1d3a1035f8c36f576c1549",
+        "url": "https://github.com/libre-devops/ansible-role-qemu-host/archive/refs/tags/1.0.1.tar.gz"
+      }
+    },
     "libre_devops.rpm_repo_download": {
       "1.1.0": {
         "sha256": "240d42233668499063a55bb7c1c7283a8ad541a20c12fd5546cb579a440e7dad",
@@ -291,6 +303,18 @@
       "1.2.1": {
         "sha256": "1dd6583e3c514e4a510fc1b9171b5ba583f006631b972be752ddabd3e3c4b449",
         "url": "https://github.com/libre-devops/ansible-role-test-results-report/archive/refs/tags/1.2.1.tar.gz"
+      }
+    },
+    "libre_devops.vagrant_box_linux": {
+      "1.0.0": {
+        "sha256": "64c5ee949e9ff8044bfe8caadeedbc43b21adee0489950cfaf8506fbf2fad1b4",
+        "url": "https://github.com/libre-devops/ansible-role-vagrant-box-linux/archive/refs/tags/1.0.0.tar.gz"
+      }
+    },
+    "libre_devops.vagrant_box_windows": {
+      "1.1.1": {
+        "sha256": "dcf1331d2d2050bd4d315b68f15ac1db69b915d58ca3a0e0c43a847224276f74",
+        "url": "https://github.com/libre-devops/ansible-role-vagrant-box-windows/archive/refs/tags/1.1.1.tar.gz"
       }
     }
   },
