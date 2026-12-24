@@ -160,7 +160,8 @@
     "ansible-2.16.20-py3.12": {
       "file": "images/locks/ansible-2.16.20-py3.12.txt",
       "overrides": {
-        "filelock": ">=4.3.0,<5"
+        "filelock": ">=4.3.0,<5",
+        "wcmatch": ">=13.0.0,<14"
       },
       "python": "3.12",
       "requirement": "ansible-core==2.16.20\nansible-lint\nmolecule\nmolecule-plugins\njmespath\nnetaddr\npywinrm\npip-system-certs"
@@ -206,11 +207,11 @@
       "python": "3.12",
       "requirement": "requests\npip-system-certs"
     },
-    "ldo-cli-0.18.0-py3.12": {
-      "file": "images/locks/ldo-cli-0.18.0-py3.12.txt",
+    "ldo-cli-0.20.0-py3.12": {
+      "file": "images/locks/ldo-cli-0.20.0-py3.12.txt",
       "overrides": {},
       "python": "3.12",
-      "requirement": "libre-devops-helpers==0.18.0\npip-system-certs"
+      "requirement": "libre-devops-helpers==0.20.0\npip-system-certs"
     }
   },
   "roles": {
@@ -455,10 +456,10 @@
       }
     },
     "ldo-cli": {
-      "0.18.0": {
+      "0.20.0": {
         "any": {
-          "sha256": "cbce1fa1fb324c94011a37a98bce23457d71f89e62b80a40c80c385c69d1c0e3",
-          "url": "https://github.com/libre-devops/ldo-cli/releases/download/v0.18.0/libre_devops_helpers-0.18.0-py3-none-any.whl"
+          "sha256": "936063189a84fad707307be3668bbeb6ba19c3e379c571df67eb0eb30e0de7c4",
+          "url": "https://github.com/libre-devops/ldo-cli/releases/download/v0.20.0/libre_devops_helpers-0.20.0-py3-none-any.whl"
         }
       }
     },
