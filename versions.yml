@@ -119,6 +119,10 @@ tools:
   community-general: 11.4.10
   # renovate: datasource=galaxy-collection depName=ansible.posix
   ansible-posix: 2.2.2
+  # renovate: datasource=galaxy-collection depName=ansible.windows
+  ansible-windows: 3.10.0
+  # renovate: datasource=galaxy-collection depName=community.windows
+  community-windows: 3.3.0
   # renovate: datasource=galaxy-collection depName=theforeman.foreman
   theforeman-foreman: 6.0.0
   # renovate: datasource=nuget depName=Az registryUrl=https://www.powershellgallery.com/api/v2/
@@ -340,7 +344,7 @@ images:
     # the ansible image) in place of ldo-cli and LibreDevOpsHelpers, and no
     # Podman.
     includes: [azure-cli, terraform, powershell]
-    tools: [uv, openssh, containers-podman, community-general, ansible-posix, theforeman-foreman, yq, just]
+    tools: [uv, openssh, containers-podman, community-general, ansible-posix, ansible-windows, community-windows, theforeman-foreman, yq, just]
     without: [ldo-cli, libredevopshelpers]
     # As the ansible image, and: rpm, which theforeman.foreman reads the
     # headers of the RPMs it uploads with; sshpass, for a first SSH login with

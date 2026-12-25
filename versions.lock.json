@@ -339,6 +339,14 @@
         }
       }
     },
+    "ansible-windows": {
+      "3.10.0": {
+        "any": {
+          "sha256": "fa0e6346016414ca84e93c70a2d1014313dc5e126c0eb4d983103c7e094a17db",
+          "url": "https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/ansible-windows-3.10.0.tar.gz"
+        }
+      }
+    },
     "azure-azcollection": {
       "4.3.0": {
         "any": {
@@ -384,6 +392,14 @@
         "any": {
           "sha256": "62760f5ec2f788ff4dcbecc5b77de2606132cf233e9fa564c9f2cb91db6ac955",
           "url": "https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/community-general-11.4.10.tar.gz"
+        }
+      }
+    },
+    "community-windows": {
+      "3.3.0": {
+        "any": {
+          "sha256": "af9208b73c3cd4d1b56b908cb9ac99ed81bd1498deff08b193dee95a2fa23f0e",
+          "url": "https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/community-windows-3.3.0.tar.gz"
         }
       }
     },

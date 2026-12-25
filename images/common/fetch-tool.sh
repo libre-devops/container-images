@@ -129,7 +129,8 @@ powershell)
 	ln -sf /opt/microsoft/powershell/7/pwsh "$bin/pwsh"
 	;;
 ldo-cli) mkdir -p "$root/wheels" && cp "$file" "$root/wheels/" ;;
-azure-azcollection | containers-podman | community-general | ansible-posix | theforeman-foreman)
+azure-azcollection | containers-podman | community-general | ansible-posix | \
+	ansible-windows | community-windows | theforeman-foreman)
 	mkdir -p "$root/collections" && cp "$file" "$root/collections/"
 	;;
 # The agents are unpacked by images/agents/install.sh, straight into the

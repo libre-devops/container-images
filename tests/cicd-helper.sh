@@ -71,15 +71,17 @@ PY
 ok "every role's requirements.yml and meta dependencies are met"
 
 for pair in "community.general=$EXPECT_COMMUNITY_GENERAL" "ansible.posix=$EXPECT_ANSIBLE_POSIX" \
+	"ansible.windows=$EXPECT_ANSIBLE_WINDOWS" "community.windows=$EXPECT_COMMUNITY_WINDOWS" \
 	"theforeman.foreman=$EXPECT_THEFOREMAN_FOREMAN"; do
 	name=${pair%%=*}
 	want=${pair#*=}
 	got=$(ansible-galaxy collection list "$name" --format json | jq -r --arg n "$name" '[.[] | .[$n].version] | first')
 	[ "$got" = "$want" ] || fail "$name is $got, want $want"
 done
-ok "community.general $EXPECT_COMMUNITY_GENERAL, ansible.posix $EXPECT_ANSIBLE_POSIX and theforeman.foreman $EXPECT_THEFOREMAN_FOREMAN"
+ok "community.general $EXPECT_COMMUNITY_GENERAL, ansible.posix $EXPECT_ANSIBLE_POSIX, ansible.windows $EXPECT_ANSIBLE_WINDOWS, community.windows $EXPECT_COMMUNITY_WINDOWS and theforeman.foreman $EXPECT_THEFOREMAN_FOREMAN"
 
-for module in community.general.zypper ansible.posix.authorized_key theforeman.foreman.content_upload; do
+for module in community.general.zypper ansible.posix.authorized_key ansible.windows.win_shell \
+	community.windows.win_scheduled_task theforeman.foreman.content_upload; do
 	ansible-doc "$module" >/dev/null || fail "ansible-doc cannot find $module"
 done
 ok "the roles' collection modules resolve"

@@ -135,6 +135,8 @@ GALAXY_COLLECTIONS = {
     "containers-podman": "containers.podman",
     "community-general": "community.general",
     "ansible-posix": "ansible.posix",
+    "ansible-windows": "ansible.windows",
+    "community-windows": "community.windows",
     "theforeman-foreman": "theforeman.foreman",
 }
 # A standalone Galaxy role has no artifact of its own: Galaxy points at the

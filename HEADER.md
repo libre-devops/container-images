@@ -536,8 +536,9 @@ docker run --rm --user "$(id -u):0" -v "$PWD:/work" -v "$HOME/.ssh:/home/app/.ss
   passes. Build checks that every role's `requirements.yml` and dependencies are met, so a role
   that needs a collection the image lacks stops there, not at run time.
 - **Collections:** community.general (on 11.x, which the roles' `requirements.yml` allows),
-  ansible.posix, containers.podman and theforeman.foreman, with the Python libraries their
-  modules need on the controller, and `rpm` for uploading RPMs to Satellite.
+  ansible.posix, ansible.windows, community.windows, containers.podman and theforeman.foreman,
+  with the Python libraries their modules need on the controller, and `rpm` for uploading RPMs to
+  Satellite.
 - **ansible-core 2.21**, not 2.22 as in `ansible`: 2.22 needs Python 3.13, and this image is on
   the Azure CLI's Python, 3.12. It is also the line the roles test against.
 - **pytest** runs in Ansible's own virtual environment, so unit tests can import Ansible's
