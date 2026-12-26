@@ -96,7 +96,7 @@ tools:
   # renovate: datasource=github-releases depName=mikefarah/yq extractVersion=^v(?<version>.+)$
   yq: 4.55.1
   # renovate: datasource=github-releases depName=casey/just
-  just: 1.59.0
+  just: 1.60.0
   # Built from source (images/common/build-openssh.sh), at the latest release,
   # because Debian's openssh-client lags upstream security fixes: CVE-2026-60002
   # (critical; fixed in OpenSSH 10.4) was unfixed in Debian 13 when this was
@@ -139,7 +139,7 @@ tools:
   # renovate: datasource=github-releases depName=aquasecurity/trivy extractVersion=^v(?<version>.+)$
   trivy: 0.77.0
   # renovate: datasource=github-releases depName=hadolint/hadolint extractVersion=^v(?<version>.+)$
-  hadolint: 2.16.1
+  hadolint: 2.17.0
   # renovate: datasource=github-releases depName=sigstore/cosign extractVersion=^v(?<version>.+)$
   cosign: 3.1.7
   # renovate: datasource=github-releases depName=zizmorcore/zizmor extractVersion=^v(?<version>.+)$

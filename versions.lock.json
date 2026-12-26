@@ -460,14 +460,14 @@
       }
     },
     "hadolint": {
-      "2.16.1": {
+      "2.17.0": {
         "amd64": {
-          "sha256": "a61d39d96e6567f80066a978f37374116392ebae7024f1e09130eb1c96402244",
-          "url": "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-linux-x86_64"
+          "sha256": "f6b18723466c74b16396a3d9a7018a7822592978a7246ddb6f4e2de1357706b3",
+          "url": "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-linux-x86_64"
         },
         "arm64": {
-          "sha256": "1456de767eff1cdd566a4a2f73d600f98d9f7af7e010212de98b40a02e02802e",
-          "url": "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-linux-arm64"
+          "sha256": "10253e832d05a2a0abeae267260d2b046517b7e6249340f55672b6eb300f6ecf",
+          "url": "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-linux-arm64"
         }
       }
     },
@@ -484,14 +484,14 @@
       }
     },
     "just": {
-      "1.59.0": {
+      "1.60.0": {
         "amd64": {
-          "sha256": "409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e",
-          "url": "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz"
+          "sha256": "c8f0c3c43a4ad4061857a491dce23427f2828f24cff2ebb6dd8d8024ba79a131",
+          "url": "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-unknown-linux-musl.tar.gz"
         },
         "arm64": {
-          "sha256": "23871b1702bfd550fb5f901778fd4290ecf2ee034a45a889fbe96d89b188086d",
-          "url": "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-aarch64-unknown-linux-musl.tar.gz"
+          "sha256": "0f87f3faa0b6de4316e75e599543d9011476299702015191ad085870466125ca",
+          "url": "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-aarch64-unknown-linux-musl.tar.gz"
         }
       }
     },
