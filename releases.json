@@ -1,37 +1,37 @@
 {
   "ansible": {
     "2.16.20": {
-      "date_tag": "2.16.20-py3.12-20270101",
-      "digest": "sha256:32949ad67bc5c2e3bc5a275d6405f3546292654cb2e198212a8667e63d2df566",
+      "date_tag": "2.16.20-py3.12-20270101.2",
+      "digest": "sha256:1988c70cc9c61620851ae8b3023add5c2c25291256a2d1ce9e63df64c78dc2e4",
       "released": "2027-01-01"
     },
     "2.22.1": {
-      "date_tag": "2.22.1-py3.14-20270101",
-      "digest": "sha256:4985c1aaada3a9e4a2e390258abb3e7fe30f8eb706bd5ba615ff91a07fdddaf9",
+      "date_tag": "2.22.1-py3.14-20270101.2",
+      "digest": "sha256:0eee3fd46b65285300c6dd7ca661163ee0f8c3f2a25edd900ad5e4faa4f55a85",
       "released": "2027-01-01"
     },
     "2.22.1-podman": {
-      "date_tag": "2.22.1-py3.14-podman-20270101",
-      "digest": "sha256:5a6158770e590fbaa6275b4f5f564c66ea6b93331d891fece85b55bc213fc540",
+      "date_tag": "2.22.1-py3.14-podman-20270101.2",
+      "digest": "sha256:15b887c8286bb4c2f3997a32d5ea80ad45e94b1b27d1fef82681fe52780f5718",
       "released": "2027-01-01"
     }
   },
   "ansible-azure": {
     "4.3.0": {
-      "date_tag": "4.3.0-20270101",
-      "digest": "sha256:590696ce587a4840c4d0993445c6e5593702d9112223d71e4d417161c7241848",
+      "date_tag": "4.3.0-20270101.2",
+      "digest": "sha256:960f3fc541f0ca3a746a59f45a60763e62f5a7dd18e2660d2969600f65ab8be8",
       "released": "2027-01-01"
     }
   },
   "azure-cli": {
     "2.72.0": {
-      "date_tag": "2.72.0-py3.12-20270101",
-      "digest": "sha256:da33b68dd07cf9d0f40b63212136701957e2a68c3df3e21c3ac45f4e054a1501",
+      "date_tag": "2.72.0-py3.12-20270101.2",
+      "digest": "sha256:849e3bc05e7d853ccaf725f6e6a845cad7829b8712e4f1cf5c4df185fa223476",
       "released": "2027-01-01"
     },
     "2.94.1": {
-      "date_tag": "2.94.1-py3.12-20270101",
-      "digest": "sha256:7f49bf8c1d41f0d843bb3670a111a7869b22c6d369dfb5d696a29b5a30846b6d",
+      "date_tag": "2.94.1-py3.12-20270101.2",
+      "digest": "sha256:09f947509bd46d1a9768ddb97d91a04f3d802cf6784a16f00b563c65e2edddd6",
       "released": "2027-01-01"
     },
     "2.94.1-functions": {
@@ -40,32 +40,32 @@
       "released": "2026-12-21"
     },
     "2.94.1-podman": {
-      "date_tag": "2.94.1-py3.12-podman-20270101",
-      "digest": "sha256:30bc234b6592ce4f92c69e0acbccdbc6bb7c8a750190877ffaa7b435d0a28942",
+      "date_tag": "2.94.1-py3.12-podman-20270101.2",
+      "digest": "sha256:a6b8d75130353e69967a1daa9891032df104a28de0a4b2b7363c88d2276d318b",
       "released": "2027-01-01"
     }
   },
   "azure-pipelines-agent": {
     "5.283.1": {
-      "date_tag": "5.283.1-20270101",
-      "digest": "sha256:090468bee1542bfe0dcd363e73cbb40817ee1f05f63d93cb375190db9f9ea7e4",
+      "date_tag": "5.283.1-20270101.2",
+      "digest": "sha256:1eb4626dea70a1d762a10f3c2566097046c0894a6f235900c370656c0cc08eff",
       "released": "2027-01-01"
     },
     "5.283.1-toolbox": {
-      "date_tag": "5.283.1-toolbox-20270101",
-      "digest": "sha256:8c16d6a942a3f153bbeebc053b7261485dcfae26714a5f3b96c44fc58f6a6f4d",
+      "date_tag": "5.283.1-toolbox-20270101.2",
+      "digest": "sha256:023c2697dbc961af60f8e64c1b52af175cdbddaa775ccad8de45df963d5327aa",
       "released": "2027-01-01"
     },
     "5.283.1-toolbox-podman": {
-      "date_tag": "5.283.1-toolbox-podman-20270101",
-      "digest": "sha256:b9dc80452c47aba2f112ffcd88c9c423a4219f5270ac852d7f718633114a9315",
+      "date_tag": "5.283.1-toolbox-podman-20270101.2",
+      "digest": "sha256:da02810d67fde5c89398325dd52879f902c5755dac6648e8f10c35a731aba2e9",
       "released": "2027-01-01"
     }
   },
   "azure-terraform": {
     "1.17.3": {
-      "date_tag": "1.17.3-20270101",
-      "digest": "sha256:bb805ebf6d2285a0b973bab23dbd7cc454ffa53d66d0e71aec1ca77eb88e9b60",
+      "date_tag": "1.17.3-20270101.2",
+      "digest": "sha256:eef6a5f7fa795f9a934c14105296e14907a0e0f5ae99ed350c06e0a535a861df",
       "released": "2027-01-01"
     }
   },
@@ -78,100 +78,100 @@
   },
   "github-runner": {
     "2.339.1": {
-      "date_tag": "2.339.1-20270101",
-      "digest": "sha256:f43a0def3d700d23536edfe0369fbf3044959aea815f259abd032818d40e37cf",
+      "date_tag": "2.339.1-20270101.2",
+      "digest": "sha256:36a42b6081d9244ae65c24c1ca34fa09e32da7172cc3e2363b8a3ba817b57895",
       "released": "2027-01-01"
     },
     "2.339.1-toolbox": {
-      "date_tag": "2.339.1-toolbox-20270101",
-      "digest": "sha256:6a10ad069667404d3cd8c3a02d7ddfd4f3a4c05c1d5934f2fadb9924c0930d17",
+      "date_tag": "2.339.1-toolbox-20270101.2",
+      "digest": "sha256:534d6da7309f100f1928ca155b64aa49c4ccf8eb5c2ea5964a4786cfa6c7fe8f",
       "released": "2027-01-01"
     },
     "2.339.1-toolbox-podman": {
-      "date_tag": "2.339.1-toolbox-podman-20270101",
-      "digest": "sha256:1b7ec476a6f4b8ebfb18abe5e75ce1cc8922559267bf1cb4a998147ef02bfc8a",
+      "date_tag": "2.339.1-toolbox-podman-20270101.2",
+      "digest": "sha256:07564d157cf633fc6d10fd4a0bc7c5d918f25d6abf0bd9a64a1e4bfea790f389",
       "released": "2027-01-01"
     }
   },
   "gitlab-runner": {
     "19.7.0": {
-      "date_tag": "19.7.0-20270101",
-      "digest": "sha256:efe4b3a326f3948f769cfecd973d789f64f73df882539172165db9d2750f336a",
+      "date_tag": "19.7.0-20270101.2",
+      "digest": "sha256:e251e66239c56e80ab6419f2b963b2bf8b3397981694e44a03871e5bd81813c9",
       "released": "2027-01-01"
     },
     "19.7.0-toolbox": {
-      "date_tag": "19.7.0-toolbox-20270101",
-      "digest": "sha256:49b3e0dc51ffe11a31f4ba737982949c7fe7ee9435c41c14ae550951b12921c7",
+      "date_tag": "19.7.0-toolbox-20270101.2",
+      "digest": "sha256:0f2cc9171a0a80073c7468d1612fada98e4b184d0241bbed678ce328fc30aab3",
       "released": "2027-01-01"
     },
     "19.7.0-toolbox-podman": {
-      "date_tag": "19.7.0-toolbox-podman-20270101",
-      "digest": "sha256:028b2e7e833de1d1112363031b5ff7ebd2a16cb41f4f5bf13360598e4c9e44af",
+      "date_tag": "19.7.0-toolbox-podman-20270101.2",
+      "digest": "sha256:e6212f96993e955b9910cf863e4a6a169dad333f3d4835f7190b768e0d09bcd1",
       "released": "2027-01-01"
     }
   },
   "podman": {
     "5": {
-      "date_tag": "5-20270101",
-      "digest": "sha256:977fb0fdfb9fb6918894fea1e462d0fd6e10ab3be7d325b7c0d39a4fce11c069",
+      "date_tag": "5-20270101.2",
+      "digest": "sha256:ccb966cc8fa2885075f2b0571818320ea60b1bd66b619eb05ec6c27c4c7a1073",
       "released": "2027-01-01"
     }
   },
   "powershell": {
     "7.6.11": {
-      "date_tag": "7.6.11-20270101",
-      "digest": "sha256:62c37d0a5a208a018d0f8aee058325f0c246ef7c859043d19248052019ac28c5",
+      "date_tag": "7.6.11-20270101.2",
+      "digest": "sha256:dce5fe29c75306c295940cd7854914331d83a5248db88692f8b31a9862249d76",
       "released": "2027-01-01"
     }
   },
   "python": {
     "3.12": {
-      "date_tag": "3.12-20270101",
-      "digest": "sha256:fd7cbd68250a25488b03cb2363257375ad02825283924ee75eda202c6778daa4",
+      "date_tag": "3.12-20270101.2",
+      "digest": "sha256:c8a1ec6caa48924cb9f65ebd76b7305ba6e4bb62525b95298487ff817de3cf2e",
       "released": "2027-01-01"
     },
     "3.13": {
-      "date_tag": "3.13-20270101",
-      "digest": "sha256:34293cb86594010e2548793cd6718cab461a23f959e8332649481c1ece2eeedf",
+      "date_tag": "3.13-20270101.2",
+      "digest": "sha256:1ba596da3aa7948a8b6a7b97fb418af20ce0ee8b302c52318d13596b49d49c71",
       "released": "2027-01-01"
     },
     "3.14": {
-      "date_tag": "3.14-20270101",
-      "digest": "sha256:910f1da59c4c1867a41e77258c3c4678cc648ef1b8bbbfee56b14d3f54f146f7",
+      "date_tag": "3.14-20270101.2",
+      "digest": "sha256:a2fce5bc904b41b4dc9d11a15bb68d01a372097cca29bcd4361339e34ad4a5a4",
       "released": "2027-01-01"
     },
     "3.15": {
-      "date_tag": "3.15-20270101",
-      "digest": "sha256:a3ff637fb83e44f5f8eff8320197f6f32863d7968f81aeaa62489d11ba12885e",
+      "date_tag": "3.15-20270101.2",
+      "digest": "sha256:1830efd1c0b2049311847248fa64d31fcff0097fb976199ea8106b2ad89d2ac1",
       "released": "2027-01-01"
     }
   },
   "terraform": {
     "1.17.3": {
-      "date_tag": "1.17.3-20270101",
-      "digest": "sha256:ff0bd077c032f3042a54540f68b2e5adb5157b4fd18064a65fc627e4fc4fb0a5",
+      "date_tag": "1.17.3-20270101.2",
+      "digest": "sha256:02408e7e97f45bdc6278454c20b0b52e71ba2fbc5e173ef98cd54127598a5e33",
       "released": "2027-01-01"
     },
     "1.17.3-alpine": {
-      "date_tag": "1.17.3-alpine-20270101",
-      "digest": "sha256:358439ef5a6b7df01b5d0d0ce5c1a304ee9d07fd98404334cfd499b6d13e7ca4",
+      "date_tag": "1.17.3-alpine-20270101.2",
+      "digest": "sha256:26b30735d58e592f5b0613a20567220882a33477e91083e47b6c5302e8dea019",
       "released": "2027-01-01"
     },
     "1.17.3-podman": {
-      "date_tag": "1.17.3-podman-20270101",
-      "digest": "sha256:daf9e6099938fb7df3f3d0ba8aa65617cf0254276b1f85f7ca67beb4949ac11d",
+      "date_tag": "1.17.3-podman-20270101.2",
+      "digest": "sha256:0adf0f32f12f64e532cd9ba0396205633ddb24431252d5c0d1caeae4bbeb6e93",
       "released": "2027-01-01"
     }
   },
   "toolbox": {
     "1": {
-      "date_tag": "1-20270101",
-      "digest": "sha256:15e828b466fc766ff686a2358a17c59b3a3c9c4f99207810fa75a273f1151628",
+      "date_tag": "1-20270101.2",
+      "digest": "sha256:4e4162a5bd9eef3be79d19ec45136c881467972b5a46e4d1b670a4751b1cae2c",
       "released": "2027-01-01"
     },
     "1-podman": {
-      "date_tag": "1-podman-20270101",
-      "digest": "sha256:a6e6094580c56ed547139e45fe962b8f875ee417f4e5aad391f683b3a34ee5ba",
+      "date_tag": "1-podman-20270101.2",
+      "digest": "sha256:8ebeeaf5bb8a3325c7770fea06edef0c7388631dc6d28b3386094aff5380fac1",
       "released": "2027-01-01"
     }
   }
