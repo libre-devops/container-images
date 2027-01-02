@@ -56,10 +56,10 @@ platforms:
 bases:
   alpine: dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:7ca419b2638d89cc4951e344911059fd667adf185f34bb2a88b9ec4f54e63268
   debian: dhi.io/debian-base:trixie-debian13-dev@sha256:b93ce81f8faf27f636b83d1e5885072b8c97860d1fd3d3afcb7a900c50e9c840
-  python-3.12: dhi.io/python:3.12-debian13-dev@sha256:a1ea8fe4a8940915ee3f5c1bf26b212f355ed4ac45693ec16e3982c343c01f9b
-  python-3.13: dhi.io/python:3.13-debian13-dev@sha256:136f82cafe8f7a3897bde8d4bafe661d53d5d959582f6c4185d9867974c27e93
-  python-3.14: dhi.io/python:3.14-debian13-dev@sha256:f79faa1f82d3f29a214cf6792cb8f7c0648309fa8d59fc757a0cce0d24008182
-  python-3.15: dhi.io/python:3.15-debian13-dev@sha256:7de97033c82e206e3fade055150ca6b081d12efe21f2725bdbd7918c76611944
+  python-3.12: dhi.io/python:3.12-debian13-dev@sha256:423865e2c406a6c596f5b902f5040ad32c373c758ef1493b850c183ef9e7f188
+  python-3.13: dhi.io/python:3.13-debian13-dev@sha256:a2837817159712909e14bdbdaa6410dfca6e595a70a8b761751d95b491854b22
+  python-3.14: dhi.io/python:3.14-debian13-dev@sha256:27a1f1e47c766df9118eb8b07c224f384be488b76d4cad80212f3401934c5ccc
+  python-3.15: dhi.io/python:3.15-debian13-dev@sha256:255ca2822ef35c0d06719b5ea18e6c9d18801eb540a6630886c58eccd5ebb42f
 
 # Other bases that every pull request builds and smoke tests the latest
 # version of each image on, so that changing distribution stays a one-line
