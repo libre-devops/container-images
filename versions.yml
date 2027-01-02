@@ -86,7 +86,7 @@ tools:
   # renovate: datasource=github-releases depName=astral-sh/uv
   uv: 0.14.0
   # renovate: datasource=github-releases depName=tofuutils/tenv extractVersion=^v(?<version>.+)$
-  tenv: 4.16.9
+  tenv: 4.18.0
   # renovate: datasource=github-releases depName=terraform-linters/tflint extractVersion=^v(?<version>.+)$
   tflint: 0.66.0
   # renovate: datasource=github-releases depName=terraform-docs/terraform-docs extractVersion=^v(?<version>.+)$
@@ -96,7 +96,7 @@ tools:
   # renovate: datasource=github-releases depName=mikefarah/yq extractVersion=^v(?<version>.+)$
   yq: 4.55.1
   # renovate: datasource=github-releases depName=casey/just
-  just: 1.59.0
+  just: 1.60.0
   # Built from source (images/common/build-openssh.sh), at the latest release,
   # because Debian's openssh-client lags upstream security fixes: CVE-2026-60002
   # (critical; fixed in OpenSSH 10.4) was unfixed in Debian 13 when this was
@@ -106,7 +106,7 @@ tools:
   # renovate: datasource=custom.openssh-portable depName=openssh
   openssh: 10.6p2
   # renovate: datasource=github-releases depName=libre-devops/ldo-cli extractVersion=^v(?<version>.+)$
-  ldo-cli: 0.20.0
+  ldo-cli: 0.24.0
   # In azure-cli's functions flavour.
   # renovate: datasource=github-releases depName=Azure/azure-functions-core-tools
   azure-functions-core-tools: 4.17.0
@@ -134,16 +134,16 @@ tools:
   # renovate: datasource=nuget depName=PSScriptAnalyzer registryUrl=https://www.powershellgallery.com/api/v2/
   psscriptanalyzer: 1.25.0
   # renovate: datasource=nuget depName=LibreDevOpsHelpers registryUrl=https://www.powershellgallery.com/api/v2/
-  libredevopshelpers: 3.6.0
+  libredevopshelpers: 3.9.0
   # CI only; never installed in an image.
   # renovate: datasource=github-releases depName=aquasecurity/trivy extractVersion=^v(?<version>.+)$
   trivy: 0.77.0
   # renovate: datasource=github-releases depName=hadolint/hadolint extractVersion=^v(?<version>.+)$
-  hadolint: 2.16.1
+  hadolint: 2.19.0
   # renovate: datasource=github-releases depName=sigstore/cosign extractVersion=^v(?<version>.+)$
   cosign: 3.1.7
   # renovate: datasource=github-releases depName=zizmorcore/zizmor extractVersion=^v(?<version>.+)$
-  zizmor: 1.33.1
+  zizmor: 1.34.0
   # renovate: datasource=github-releases depName=rhysd/actionlint extractVersion=^v(?<version>.+)$
   actionlint: 1.7.12
 
